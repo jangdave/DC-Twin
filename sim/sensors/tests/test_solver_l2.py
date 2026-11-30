@@ -228,8 +228,8 @@ def test_start_message_carries_the_model_provenance_for_l2_only(manifest):
     assert L2Solver(manifest, cfg, base=FakeBase(manifest, cfg), predictor=FakePredictor()).provenance is None  # 출처가 없는 가짜 예측기
 
 
-def test_shifted_supply_temperature_never_gets_the_top_confidence(manifest):
-    """급기 온도가 학습 기준(18도)과 다르면 선형 이동 가정을 쓰므로 ok 등급을 주지 않는다(caution으로 제한). 기준에서는 그대로."""
+def test_supply_temperature_outside_verified_shift_caps_confidence(manifest):
+    """급기 온도 선형 이동은 V2에서 +6도(24도)까지 확인했다. 그 안(14~24도)은 ok 그대로, 넘으면(25도~) caution."""
     class OkPredictor(FakePredictor):
         def predict(self, sample, ours, info):
             names = list(ours)
@@ -243,7 +243,8 @@ def test_shifted_supply_temperature_never_gets_the_top_confidence(manifest):
         return {e["confidence"] for e in l2.estimates.values()}
 
     assert levels(18.0) == {"ok"}
-    assert levels(22.0) == {"caution"} and levels(14.0) == {"caution"}
+    assert levels(22.0) == {"ok"} and levels(14.0) == {"ok"} and levels(24.0) == {"ok"}
+    assert levels(25.0) == {"caution"} and levels(27.0) == {"caution"}
 
 
 def test_short_supply_in_ceiling_hac_caps_confidence(manifest):
