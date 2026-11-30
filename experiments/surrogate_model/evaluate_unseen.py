@@ -5,7 +5,7 @@ OpenFOAM과 얼마나 맞는지 본다. 모델은 다시 학습하지 않는다(
     uv run --python 3.13 python evaluate_unseen.py --res ../openfoam_baseline/results/surrogate_unseen [--cac] [--report 결과.md]
 
 - L2(`sim/sensors/dct_sensors/solver_l2.py`)와 같은 방식으로 부른다: 범위 안전장치를 켜고(enforce_range=True), 급기 온도가 18도가 아니면
-  우리 값에서 그 차이를 빼서 넣고 결과에 다시 더한다. 그때 ok 등급은 caution으로 낮춘다(L2와 같다).
+  우리 값에서 그 차이를 빼서 넣고 결과에 다시 더한다. 차이가 6도를 넘으면 ok 등급은 caution으로 낮춘다(L2와 같다).
 - 급기 온도 짝(`pair`가 있는 샘플)은 OpenFOAM과 우리 계산이 온도에 선형인지(차이가 모든 랙에서 급기 차이와 같은지)도 본다.
 - 결과 폴더에 OpenFOAM 결과(of_<id>.csv)가 아직 없는 샘플은 건너뛴다(계산 도중에도 돌릴 수 있다).
 """
@@ -59,9 +59,10 @@ def main() -> None:
         lo = np.array([r.lower90[n] + shift for n in names])
         hi = np.array([r.upper90[n] + shift for n in names])
         y = np.array([of[n] for n in names])
-        # L2와 같은 등급 제한: 급기 온도가 18도가 아니거나, 천장 회수 HAC에서 급기가 모자라면(새는 양 > 0.01, solver_l2.LEAK_CAUTION_M3S) ok -> caution
+        # L2와 같은 등급 제한: 급기 온도가 18도와 6도 넘게 다르거나(solver_l2.SUPPLY_VERIFIED_DELTA),
+        # 천장 회수 HAC에서 급기가 모자라면(새는 양 > 0.01, solver_l2.LEAK_CAUTION_M3S) ok -> caution
         short = (not a.cac) and sum(ours_info[sid].get("aisle_leak_m3s", [0.0])) > 0.01
-        lvl = [("caution" if ((abs(shift) > 1e-9 or short) and r.level[n] == "ok") else r.level[n]) for n in names]
+        lvl = [("caution" if ((abs(shift) > 6.0 + 1e-9 or short) and r.level[n] == "ok") else r.level[n]) for n in names]
         inside = (lo <= y) & (y <= hi)
         all_o += list(y - o)
         all_c += list(y - c)

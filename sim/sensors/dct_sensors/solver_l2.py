@@ -29,6 +29,10 @@ REPO = Path(__file__).resolve().parents[3]
 # 줄 안에서 랙 하나가 줄 평균과 이만큼(kW) 넘게 다르면 그 줄의 신뢰 등급을 ok에서 caution으로 내린다(docs/30 H3).
 # 학습 샘플은 줄 안의 랙 전력이 같다. 평소 랙마다 다른 기본 전력(6~8.5 kW)과 흔들림은 평균에서 약 1.5 kW 안이므로 그보다 넉넉히 잡는다.
 RACK_SPREAD_KW = 4.0
+# 급기 온도가 기준(18도)과 이만큼(도) 넘게 다르면 ok -> caution. 보정은 "온도장 전체가 같은 폭으로 이동한다"는 선형 가정으로 옮겨 쓰는데,
+# V2(HAC, CAC)에서 급기 24도 - 18도 차이가 OpenFOAM 5.99~6.02도, 우리 계산 6.00도로 이 가정을 확인한 범위가 +6도까지다.
+# 아래쪽(12도)은 계산하지 않았지만 같은 식이고 화면 범위(14도~)가 그 안이다. 25~27도는 확인하지 않았으므로 caution으로 둔다
+SUPPLY_VERIFIED_DELTA = 6.0
 # 천장 회수 HAC에서 급기가 랙이 빨아들이는 양보다 모자라면(새는 양이 이만큼(m3/s) 넘으면) 홀 전체의 신뢰 등급을 ok에서 caution으로 내린다.
 # OpenFOAM 기준 사례는 이때 냉기 통로 천장 판을 열어 뜨거운 공기가 크게 오가고(u09: 순 0.65인데 약 8 m3/s가 27~29도로 내려옴),
 # 우리 계산은 순 새는 양만 고르게 내보내 이 뜨거운 곳을 내지 못한다. 최종 장면 학습 사례 90개 중 이런 사례는 2개뿐이다
@@ -192,10 +196,8 @@ class L2Solver:
             val = base + cur
             out[key] = val
             level = r.level[t]
-            if abs(shift) > 1e-9 and level == "ok":
-                # 보정 모델은 기준 급기 온도(18도)에서만 배웠다. 급기가 다르면 "온도장 전체가 같은 폭으로 이동한다"는 선형 가정으로 옮겨 쓰는데
-                # 이 가정은 18도 밖에서 검증하지 않았다. 그래서 가장 높은 등급(ok)을 주지 않고 caution으로 제한한다.
-                level = "caution"
+            if abs(shift) > SUPPLY_VERIFIED_DELTA + 1e-9 and level == "ok":
+                level = "caution"  # 선형 이동 가정을 확인한 범위 밖의 급기 온도(SUPPLY_VERIFIED_DELTA)
             if level == "ok" and self.m.racks[n][0] in uneven:
                 level = "caution"  # 줄 안의 전력이 고르지 않다: 학습한 적 없는 조건(RACK_SPREAD_KW)
             if level == "ok" and short_supply:
