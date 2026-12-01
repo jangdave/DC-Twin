@@ -1,16 +1,21 @@
-import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it } from 'vitest';
 import { buildScene, buildSensors, buildSimInit, convertRecording, SCENARIOS } from '../tools/build_data.mjs';
 import { parseRecording } from '../src/recording.js';
 
 const PUBLIC = path.join(path.dirname(fileURLToPath(import.meta.url)), '../public/data');
 
+// 시험이 만든 임시 폴더는 끝나면 지운다(남기면 시험을 돌릴 때마다 %TEMP%에 쌓인다)
+const tmpDirs = [];
+afterAll(() => Promise.all(tmpDirs.map((d) => rm(d, { recursive: true, force: true }))));
+
 async function jsonl(lines) {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'dct-web-'));
+  tmpDirs.push(dir);
   const file = path.join(dir, 'x.jsonl');
   await writeFile(file, lines.map((l) => JSON.stringify(l)).join('\n') + '\n');
   return file;
