@@ -20,5 +20,6 @@
       "Edit(//d/omniverse-labs-main/**)",
       "Write(//d/omniverse-labs-main/**)"
     ]
-  }
+  },
+  "disableClaudeAiConnectors": true
 }
