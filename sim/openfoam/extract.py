@@ -24,6 +24,13 @@ keep = ~solid
 nx, ny, nz = shape
 
 
+def rng(lo_cm, hi_cm, n):
+    """cm 범위를 칸 번호 범위로(sim/thermal/dct_thermal/hall60_sim.py의 rng와 같은 식. WSL python3에서 돌아 가져오지 않고 옮겨 적음)."""
+    i0 = int(np.floor(lo_cm / 100.0 / dx + 1e-6))
+    i1 = max(i0 + 1, int(np.ceil(hi_cm / 100.0 / dx - 1e-6)))
+    return max(0, i0), min(n, i1)
+
+
 def latest():
     ts = [d for d in run.iterdir() if d.is_dir() and d.name.replace(".", "").isdigit() and d.name != "0"]
     return max(ts, key=lambda d: float(d.name))
@@ -62,13 +69,13 @@ racks = hall["racks"]
 ids, t_anchor, t_front, v_rack, t_back = [], [], [], [], []
 for r in racks:
     ax, ay, az = anch[r["name"]]
-    i, j, k = int(ax / 100 / dx), int(ay / 100 / dx), int(az / 100 / dx)
+    i, j, k = (int(np.floor(c / 100 / dx + 1e-6)) for c in (ax, ay, az))  # 225 cm / 7.5 cm = 29.999...가 29로 떨어지지 않게
     t_anchor.append(Tg[i, j, k])
     (x0, y0, z0), (x1, y1, z1) = r["min"], r["max"]
     axis, sign = r["front"]
-    xs, xe = int(round(x0 / 100 / dx)), int(round(x1 / 100 / dx))
-    ys, ye = int(round(y0 / 100 / dx)), int(round(y1 / 100 / dx))
-    zs, ze = int(round(ZOFF / 100 / dx)), int(round((z1 + ZOFF) / 100 / dx))
+    # 랙 영역 칸 범위는 사례 생성기(gen_case.py의 voxel = hall60_sim.rng)와 같게 잡는다. 반올림으로 잡으면 칸이 랙 크기에 맞지 않는
+    # 7.5 cm 격자에서 "앞면 바로 앞 칸"이 랙 영역 안 첫 칸이 된다(V3, 2026-12-03). 10 cm에서는 두 방식이 같은 칸을 고른다.
+    xs, xe = rng(x0, x1, nx); ys, ye = rng(y0, y1, ny); zs, ze = rng(z0 + ZOFF, z1 + ZOFF, nz)
     jf = ye if sign > 0 else ys - 1      # 앞면 바로 앞 칸 줄
     jb = ys - 1 if sign > 0 else ye      # 뒷면 바로 뒤 칸 줄
     t_front.append(np.nanmean(Tg[xs:xe, jf, zs:ze]))

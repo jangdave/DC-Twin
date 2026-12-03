@@ -1,0 +1,78 @@
+{
+ "seed": 20261126,
+ "note": "V2 처음 보는 조건, 시험 전용(design_samples_unseen.py, docs/32)",
+ "samples": [
+  {
+   "id": "u01_normal",
+   "group": "normal",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    12.4,
+    9.0,
+    9.8,
+    8.1,
+    9.1,
+    7.3
+   ],
+   "remove": [],
+   "holdout": false,
+   "check": {
+    "racks": 60,
+    "supply_m3s": 43.2,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "total_power_kw": 557.0,
+    "ok": true
+   }
+  },
+  {
+   "id": "u04_same_aisle_two_off",
+   "group": "same_aisle_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 0.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 0.0
+   },
+   "row_power_kw": [
+    7.7,
+    12.9,
+    11.4,
+    7.3,
+    8.9,
+    6.6
+   ],
+   "remove": [],
+   "holdout": false,
+   "check": {
+    "racks": 60,
+    "supply_m3s": 43.2,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "total_power_kw": 548.0,
+    "ok": true
+   }
+  }
+ ]
+}

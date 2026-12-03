@@ -173,6 +173,17 @@ mergePatchPairs ();
     s += "    { name fluid; type cellSet; action new; source cellToCell; sourceInfo { set solid; } }\n"
     s += "    { name fluid; type cellSet; action invert; }\n);\n"
     (out / "system/topoSetDict.solid").write_text(s, encoding="utf-8")
+    # 고체 칸(subsetMesh로 빠지는 칸). case_voxels.npz와 랙 원천항(고체와 겹친 칸은 랙 영역에서 빠진다)에 쓴다
+    solid_only = np.zeros(lay.shape, dtype=bool)
+    for it in solids:
+        xs, xe, ys, ye, zs, ze = voxel(it, dx, lay.shape)
+        solid_only[xs:xe, ys:ye, zs:ze] = True
+    if plenum:
+        kd0, kf1 = lay.floor_k
+        solid_only[:, :, kd0:kf1] = True
+        for v in hall_g["vents"] + cutouts:
+            xs, xe, ys, ye, _, _ = voxel(v, dx, lay.shape)
+            solid_only[xs:xe, ys:ye, kd0:kf1] = False
 
     # 랙 영역(cellZone), 급기구 면, CRAC 회수 면
     s = head("dictionary", "topoSetDict") + "\nactions\n(\n"
@@ -272,10 +283,19 @@ RAS { RASModel kEpsilon; turbulence on; printCoeffs on; }
     D_FLOW, D_CROSS = a.dflow, a.dflow * 20.0  # 1/m^2. 압력 손실 = nu*d*u*깊이
     NU = 1.5e-05  # transportProperties의 nu와 같게 둔다. 힘 = nu*d*목표속도: 목표 속도에서 저항과 정확히 균형(미리 계산한 힘)
     fo = head("dictionary", "fvOptions", "constant") + "\n"
-    for i, (r, flux) in enumerate(zip(hall["racks"], lay.rack_flux)):
+    for i, (r, rg, flux) in enumerate(zip(hall["racks"], hall_g["racks"], lay.rack_flux)):
         axis, sign = r["front"]
-        tgt = [0.0, 0.0, 0.0]; tgt[axis] = -sign * h.V_RACK
-        rate = rack_kw[i] / (h.RHO_CP * flux) * (h.V_RACK / 1.0)  # K/s, hall60_sim.Sim.set_power와 같은 식
+        # 랙 영역은 칸 단위로 반올림된다(7.5 cm 칸이면 0.6 x 1.0 x 2.0 m 랙이 0.6 x 1.05 x 2.025 m). 발열은 실제 영역 부피로,
+        # 목표 속도는 실제 단면적으로 나눠 랙 1기의 열(kW)과 바람 양(m3/s)이 격자와 상관없이 같게 한다(V3, 2026-12-01).
+        # 칸이 랙 크기에 맞는 10 cm에서는 예전 식(P/(rho cp q) * V_RACK/1.0 m, 속도 V_RACK)과 같은 값이다.
+        # 7.5 cm에서는 바닥판 윗면(80 cm)이 칸 가운데에 걸려 랙 영역 맨 아래 층이 바닥판 고체로 빠진다(28층 중 27층만 남음).
+        # 그래서 부피와 단면적은 고체가 아닌 칸만 센다. 세지 않으면 열과 바람이 27/28(96.4 %)만 들어간다(V3, 2026-12-03).
+        xs, xe, ys, ye, zs, ze = voxel(rg, dx, lay.shape)
+        nfluid = int((~solid_only[xs:xe, ys:ye, zs:ze]).sum())
+        zone_vol = nfluid * dx ** 3
+        zone_area = zone_vol / ((xe - xs, ye - ys, ze - zs)[axis] * dx)
+        tgt = [0.0, 0.0, 0.0]; tgt[axis] = -sign * flux / zone_area
+        rate = rack_kw[i] / (h.RHO_CP * zone_vol)  # K/s
         z = f"rack_{i+1:02d}"
         fo += f"""{z}_por
 {{
@@ -477,16 +497,6 @@ timePrecision 6;
 runTimeModifiable false;
 """, encoding="utf-8")
     (out / "system/decomposeParDict").write_text(head("dictionary", "decomposeParDict", "system") + "\nnumberOfSubdomains 16;\nmethod hierarchical;\nhierarchicalCoeffs { n (2 4 2); order xyz; }\n", encoding="utf-8")
-    solid_only = np.zeros(lay.shape, dtype=bool)
-    for it in solids:
-        xs, xe, ys, ye, zs, ze = voxel(it, dx, lay.shape)
-        solid_only[xs:xe, ys:ye, zs:ze] = True
-    if plenum:
-        kd0, kf1 = lay.floor_k
-        solid_only[:, :, kd0:kf1] = True
-        for v in hall_g["vents"] + cutouts:
-            xs, xe, ys, ye, _, _ = voxel(v, dx, lay.shape)
-            solid_only[xs:xe, ys:ye, kd0:kf1] = False
     np.savez_compressed(out / "case_voxels.npz", shape=np.array(lay.shape), dx=dx, solid=np.packbits(solid_only.ravel(order="F")))
     meta = {
         "scenario": a.scenario or fail, "fail": fail, "scene": str(scene), "racks": len(hall["racks"]), "vent_supply_m3s_per_cold_aisle": [round(x, 3) for x in vent_q], "dx": dx, "cells_total": int(np.prod(lay.shape)), "cells_fluid": int(lay.fluid.sum()),
