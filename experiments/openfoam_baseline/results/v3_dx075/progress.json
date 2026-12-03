@@ -1,0 +1,24 @@
+{
+ "u01_normal": {
+  "status": "not_converged",
+  "converged": false,
+  "iterations": 3500,
+  "solve_wall_s": 8105.3,
+  "total_wall_s": 8179.5,
+  "cores": 16,
+  "nice": 5,
+  "warm_start": true,
+  "finished": "2026-12-03 07:08:25"
+ },
+ "u04_same_aisle_two_off": {
+  "status": "not_converged",
+  "converged": false,
+  "iterations": 3500,
+  "solve_wall_s": 8138.6,
+  "total_wall_s": 8209.2,
+  "cores": 16,
+  "nice": 5,
+  "warm_start": true,
+  "finished": "2026-12-03 09:25:15"
+ }
+}
