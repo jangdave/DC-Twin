@@ -1,0 +1,3 @@
+{
+ "u01_normal": {"status": "not_converged", "iterations": 3500, "solve_wall_s": 53040, "note": "osc_probe 4,500회 계산의 3,500회 저장 값(v3_dx05_osc). 계산 시간은 3,417회 시점 실측(51,785 s)으로 어림. 3,250회에서 재부팅 뒤 이어 돌림"}
+}
