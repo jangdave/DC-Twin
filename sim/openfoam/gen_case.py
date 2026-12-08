@@ -57,6 +57,31 @@ def voxel(item, dx, shape):
     return xs, xe, ys, ye, zs, ze
 
 
+
+def rack_plate_boxes(hall_g, solids, dx, shape):
+    """랙 판 칸 범위 목록(V4): 랙마다 맨 위 한 층, 그리고 옆 방향(앞뒤가 아닌 수평 축) 양쪽 중 바깥 칸이 다른 랙이나 고체가 아닌 쪽의 한 줄."""
+    blocked = np.zeros(shape, dtype=bool)
+    for it in list(hall_g["racks"]) + list(solids):
+        xs, xe, ys, ye, zs, ze = voxel(it, dx, shape)
+        blocked[xs:xe, ys:ye, zs:ze] = True
+    out = []
+    for r in hall_g["racks"]:
+        xs, xe, ys, ye, zs, ze = voxel(r, dx, shape)
+        out.append((xs, xe, ys, ye, ze - 1, ze))
+        side = 1 - r["front"][0]  # 앞뒤 축이 y(1)면 옆은 x(0), x(0)면 y(1)
+        lo, hi = ((xs, xe), (ys, ye))[side]
+        for col, nb in ((lo, lo - 1), (hi - 1, hi)):
+            if nb < 0 or nb >= shape[side]:
+                continue
+            nbsl = [slice(xs, xe), slice(ys, ye), slice(zs, ze)]
+            nbsl[side] = slice(nb, nb + 1)
+            if blocked[tuple(nbsl)].all():
+                continue
+            b = [xs, xe, ys, ye, zs, ze - 1]
+            b[2 * side], b[2 * side + 1] = col, col + 1
+            out.append(tuple(b))
+    return out
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--scenario", default="", help="normal 또는 crac02_06_off(기존 사례 이름). --fail을 쓰면 생략 가능")
@@ -71,6 +96,8 @@ def main() -> None:
     ap.add_argument("--dflow", type=float, default=2e7, help="랙 흐름 방향 Darcy 저항 d(1/m^2)")
     ap.add_argument("--spec", type=Path, default=None, help="샘플 명세 JSON(surrogate/samples.json 또는 한 샘플). fan, row_power_kw, remove를 쓴다. --fail, --power, --scene보다 우선")
     ap.add_argument("--sample", default=None, help="--spec이 샘플 목록일 때 고를 id")
+    ap.add_argument("--rack-plates", action="store_true", help="랙 윗판과 줄 끝 옆판(랙 영역 안 바깥 한 칸을 고체로). 명세의 rack_plates와 같다(V4, experiments/results/V4_rack_enclosure.md)")
+    ap.add_argument("--ceil-porous", action="store_true", help="냉기 통로 천장을 늘 틈 판으로. 명세의 ceil_porous와 같다(V2 3.3)")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
 
@@ -140,7 +167,7 @@ mergePatchPairs ();
     open_roofs = [aisle for aisle in range(lay.n_aisles) if leak[aisle] > 1e-9]
     roofs = sorted([p for p in hall["panels"] if p["name"].endswith("_Roof")], key=lambda p: p["min"][1])
     open_names = {roofs[i]["name"] for i in open_roofs if i < len(roofs)}  # 새는 통로의 지붕은 열어 둔다(우리 모델의 '지붕 틈' 대응)
-    ceil_porous = bool(spec.get("ceil_porous", False)) if spec else False
+    ceil_porous = a.ceil_porous or (bool(spec.get("ceil_porous", False)) if spec else False)
     ceil_cold = [p for p in hall_g["panels"] if ceil_porous and getattr(lay, "ceiling", False) and p["name"].startswith("Ceiling_Cold_")]
     if ceil_cold:
         # 틈 판 방식(선택): 냉기 통로 위 천장 판은 늘 틈이 있는 판(CEIL_COLD_OPEN). 공조기가 모자라면 넘치는 공기가 이 틈으로 샌다
@@ -170,6 +197,13 @@ mergePatchPairs ();
         for v in hall_g["vents"] + cutouts:
             xs, xe, ys, ye, _, _ = voxel(v, dx, lay.shape)
             s += cell_action("solid", "cellSet", "delete", Box(xs, xe, ys, ye, kd0, kf1, dx))
+    # 랙 판(선택, V4): 다공질 랙 경계로 난류 확산이 퍼져 랙 열이 윗면과 줄 끝 옆면으로 방에 새는 것을 막는다.
+    # 실제 랙의 윗판과 옆판처럼 랙 영역 안 맨 위 한 칸과, 다른 랙이나 고체에 닿지 않은 옆면 한 칸을 고체로 둔다(랙 바깥 모양은 그대로).
+    # 고체가 된 칸은 랙 영역에서 빠지고, 랙 열과 바람은 남은 칸으로 나눈다(V3의 고체 겹침 처리와 같음).
+    rack_plates = a.rack_plates or (bool(spec.get("rack_plates", False)) if spec else False)
+    plates = rack_plate_boxes(hall_g, solids, dx, lay.shape) if rack_plates else []
+    for bx in plates:
+        s += cell_action("solid", "cellSet", "add", Box(*bx, dx))
     s += "    { name fluid; type cellSet; action new; source cellToCell; sourceInfo { set solid; } }\n"
     s += "    { name fluid; type cellSet; action invert; }\n);\n"
     (out / "system/topoSetDict.solid").write_text(s, encoding="utf-8")
@@ -184,6 +218,8 @@ mergePatchPairs ();
         for v in hall_g["vents"] + cutouts:
             xs, xe, ys, ye, _, _ = voxel(v, dx, lay.shape)
             solid_only[xs:xe, ys:ye, kd0:kf1] = False
+    for xs, xe, ys, ye, zs, ze in plates:  # 랙 판은 타일 구멍을 다시 연 뒤에 둔다(topoSetDict.solid의 순서와 같게)
+        solid_only[xs:xe, ys:ye, zs:ze] = True
 
     # 랙 영역(cellZone), 급기구 면, CRAC 회수 면
     s = head("dictionary", "topoSetDict") + "\nactions\n(\n"
@@ -501,7 +537,7 @@ runTimeModifiable false;
     meta = {
         "scenario": a.scenario or fail, "fail": fail, "scene": str(scene), "racks": len(hall["racks"]), "vent_supply_m3s_per_cold_aisle": [round(x, 3) for x in vent_q], "dx": dx, "cells_total": int(np.prod(lay.shape)), "cells_fluid": int(lay.fluid.sum()),
         "crac_return_m3s": {n: round(float(x), 3) for n, x in zip(names, q)}, "supply_m3s": round(supply, 3),
-        "open_roofs": sorted(open_names), "ceil_cold_open": CEIL_COLD_OPEN if ceil_cold else None, "power_kw": a.power, "total_power_kw": float(sum(rack_kw)), "fan": {n: float(v) for n, v in zip(names, fan)}, "sample": spec["id"] if spec else None, "buoyancy": not a.no_buoyancy, "conservative_relaxation": a.conservative, "scheme": a.scheme, "v_rack_ms": h.V_RACK,
+        "open_roofs": sorted(open_names), "ceil_cold_open": CEIL_COLD_OPEN if ceil_cold else None, "rack_plates": rack_plates, "power_kw": a.power, "total_power_kw": float(sum(rack_kw)), "fan": {n: float(v) for n, v in zip(names, fan)}, "sample": spec["id"] if spec else None, "buoyancy": not a.no_buoyancy, "conservative_relaxation": a.conservative, "scheme": a.scheme, "v_rack_ms": h.V_RACK,
         "darcy_d_flow_1_m2": D_FLOW, "darcy_d_cross_1_m2": D_CROSS,
         "plenum": plenum, "z_off_cm": z_off, "t_supply_c": t_sup, "crac_supply_m3s": dict(crac_sup) if plenum else None,
     }

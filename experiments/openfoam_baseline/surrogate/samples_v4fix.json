@@ -1,0 +1,4525 @@
+{
+ "note": "V4 기준 계산 다시 하기(2026-12-08, 사용자 결정): 최종 HAC 장면의 학습 90개 + 처음 보는 조건 13개를 랙 판(rack_plates)과 냉기 통로 천장 틈 판(ceil_porous)으로. 원래 명세는 source_spec, 보류 샘플은 was_holdout",
+ "samples": [
+  {
+   "id": "s01_normal",
+   "group": "normal",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    9.0,
+    10.6,
+    6.5,
+    11.9,
+    10.8,
+    13.7
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 57.6,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 625.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s15_same_aisle_two_off",
+   "group": "same_aisle_two_off",
+   "fan": {
+    "CRAC_01": 0.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 0.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    9.7,
+    6.8,
+    10.5,
+    10.6,
+    12.8,
+    10.3
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     9.6,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 607.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s05_one_crac_off",
+   "group": "one_crac_off",
+   "fan": {
+    "CRAC_01": 0.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    9.7,
+    9.3,
+    13.2,
+    8.4,
+    10.2,
+    9.0
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 57.6,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 598.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s02_normal",
+   "group": "normal",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    10.3,
+    6.7,
+    8.4,
+    10.8,
+    7.1,
+    12.1
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 57.6,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 554.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s03_normal",
+   "group": "normal",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    13.8,
+    7.9,
+    9.0,
+    7.9,
+    10.0,
+    12.9
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 57.6,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 615.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s04_normal",
+   "group": "normal",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    13.1,
+    10.0,
+    7.9,
+    10.6,
+    7.7,
+    9.6
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 57.6,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 589.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s06_one_crac_off",
+   "group": "one_crac_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 0.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    7.0,
+    8.2,
+    8.9,
+    10.8,
+    6.4,
+    11.2
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     0.0,
+     9.6,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 525.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s07_one_crac_off",
+   "group": "one_crac_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 0.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    12.3,
+    12.8,
+    12.4,
+    7.7,
+    9.1,
+    13.4
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     9.6,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 677.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s08_one_crac_off",
+   "group": "one_crac_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 0.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    13.6,
+    11.4,
+    10.0,
+    13.8,
+    8.8,
+    6.4
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 57.6,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 640.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s09_one_crac_off",
+   "group": "one_crac_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 0.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    7.8,
+    11.0,
+    6.9,
+    9.1,
+    8.5,
+    6.3
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 57.6,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 496.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s10_one_crac_off",
+   "group": "one_crac_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 0.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    9.2,
+    6.6,
+    7.7,
+    8.6,
+    13.9,
+    11.4
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     0.0,
+     9.6,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 574.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s11_one_crac_off",
+   "group": "one_crac_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 0.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    13.3,
+    8.2,
+    12.8,
+    7.7,
+    11.4,
+    7.9
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     9.6,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 613.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s12_one_crac_off",
+   "group": "one_crac_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 0.0
+   },
+   "row_power_kw": [
+    7.9,
+    6.9,
+    13.3,
+    9.4,
+    9.7,
+    7.1
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 57.6,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 543.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s13_one_crac_off",
+   "group": "one_crac_off",
+   "fan": {
+    "CRAC_01": 0.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    8.8,
+    8.9,
+    8.4,
+    8.8,
+    7.7,
+    13.4
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 57.6,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 560.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s14_one_crac_off",
+   "group": "one_crac_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 0.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    13.8,
+    13.2,
+    13.1,
+    6.1,
+    10.1,
+    13.6
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 57.6,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 699.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s16_same_aisle_two_off",
+   "group": "same_aisle_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 0.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 0.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    11.8,
+    8.4,
+    12.7,
+    6.2,
+    10.4,
+    7.5
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 38.4,
+    "leak_m3s": [
+     0.0,
+     19.2,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 570.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s17_same_aisle_two_off",
+   "group": "same_aisle_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 0.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 0.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    7.4,
+    7.0,
+    12.8,
+    8.9,
+    10.2,
+    8.4
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 38.4,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     19.2,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 547.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s18_same_aisle_two_off",
+   "group": "same_aisle_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 0.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 0.0
+   },
+   "row_power_kw": [
+    12.4,
+    7.3,
+    11.5,
+    6.8,
+    6.5,
+    8.2
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     9.6
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 527.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s19_same_aisle_two_off",
+   "group": "same_aisle_two_off",
+   "fan": {
+    "CRAC_01": 0.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 0.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    9.7,
+    10.6,
+    8.2,
+    8.9,
+    6.9,
+    12.9
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     9.6,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 572.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s20_same_aisle_two_off",
+   "group": "same_aisle_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 0.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 0.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    8.1,
+    13.3,
+    13.4,
+    9.3,
+    13.0,
+    6.0
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 38.4,
+    "leak_m3s": [
+     0.0,
+     19.2,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 631.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s21_same_aisle_two_off",
+   "group": "same_aisle_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 0.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 0.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    10.3,
+    11.8,
+    8.2,
+    7.0,
+    12.5,
+    9.6
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 38.4,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     19.2,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 594.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s22_same_aisle_two_off",
+   "group": "same_aisle_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 0.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 0.0
+   },
+   "row_power_kw": [
+    9.7,
+    11.2,
+    9.6,
+    11.4,
+    13.1,
+    10.0
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     9.6
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 650.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s23_diff_aisle_two_off",
+   "group": "diff_aisle_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 0.0,
+    "CRAC_06": 0.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    8.4,
+    13.6,
+    7.1,
+    11.5,
+    6.4,
+    13.7
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     0.0,
+     9.6,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 607.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s24_diff_aisle_two_off",
+   "group": "diff_aisle_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 0.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 0.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    9.4,
+    8.1,
+    7.1,
+    7.8,
+    6.4,
+    8.6
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 38.4,
+    "leak_m3s": [
+     0.0,
+     9.6,
+     9.6,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 474.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s25_diff_aisle_two_off",
+   "group": "diff_aisle_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 0.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 0.0
+   },
+   "row_power_kw": [
+    10.0,
+    11.3,
+    10.0,
+    10.9,
+    13.8,
+    13.9
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 57.6,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 699.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s26_diff_aisle_two_off",
+   "group": "diff_aisle_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 0.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 0.0
+   },
+   "row_power_kw": [
+    9.4,
+    12.6,
+    6.1,
+    7.0,
+    8.0,
+    13.0
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     9.6,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 561.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s27_diff_aisle_two_off",
+   "group": "diff_aisle_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 0.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 0.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    7.5,
+    9.7,
+    8.3,
+    13.7,
+    9.4,
+    13.2
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     0.0,
+     9.6,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 618.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s28_diff_aisle_two_off",
+   "group": "diff_aisle_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 0.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 0.0
+   },
+   "row_power_kw": [
+    8.3,
+    7.3,
+    13.3,
+    13.3,
+    10.1,
+    8.5
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     0.0,
+     9.6,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 608.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s29_fan_derated",
+   "group": "fan_derated",
+   "fan": {
+    "CRAC_01": 0.41,
+    "CRAC_02": 1.0,
+    "CRAC_03": 0.55,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 0.33,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    8.5,
+    10.7,
+    7.2,
+    6.6,
+    6.5,
+    8.7
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 45.98,
+    "leak_m3s": [
+     0.86,
+     6.43,
+     4.32,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 482.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s30_fan_derated",
+   "group": "fan_derated",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 0.51,
+    "CRAC_03": 1.0,
+    "CRAC_04": 0.68,
+    "CRAC_05": 0.74,
+    "CRAC_06": 1.0,
+    "CRAC_07": 0.55,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    11.9,
+    9.3,
+    7.2,
+    11.9,
+    7.0,
+    13.5
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 48.58,
+    "leak_m3s": [
+     0.0,
+     4.7,
+     4.32,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 608.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s31_fan_derated",
+   "group": "fan_derated",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 0.55,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 0.45
+   },
+   "row_power_kw": [
+    6.3,
+    8.8,
+    6.6,
+    8.0,
+    8.8,
+    7.9
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 57.12,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.48
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 464.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s32_fan_derated",
+   "group": "fan_derated",
+   "fan": {
+    "CRAC_01": 0.64,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 0.75,
+    "CRAC_05": 0.47,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    10.4,
+    8.3,
+    9.8,
+    6.1,
+    13.3,
+    13.0
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 57.31,
+    "leak_m3s": [
+     0.29,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 609.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s33_fan_derated",
+   "group": "fan_derated",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 0.48,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 0.51,
+    "CRAC_07": 1.0,
+    "CRAC_08": 0.66
+   },
+   "row_power_kw": [
+    6.6,
+    11.1,
+    12.4,
+    10.7,
+    8.2,
+    8.6
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 47.9,
+    "leak_m3s": [
+     0.0,
+     4.7,
+     4.99,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 576.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s34_fan_derated",
+   "group": "fan_derated",
+   "fan": {
+    "CRAC_01": 0.55,
+    "CRAC_02": 0.37,
+    "CRAC_03": 1.0,
+    "CRAC_04": 0.8,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 0.56
+   },
+   "row_power_kw": [
+    7.5,
+    10.2,
+    13.7,
+    11.3,
+    6.7,
+    8.5
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 51.55,
+    "leak_m3s": [
+     0.0,
+     6.05,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 579.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s35_remove_and_fail",
+   "group": "remove_and_fail",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 0.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    13.6,
+    12.6,
+    9.5,
+    7.8,
+    12.8,
+    10.5
+   ],
+   "remove": [
+    "Rack_46",
+    "Rack_54"
+   ],
+   "check": {
+    "racks": 58,
+    "supply_m3s": 47.04,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     8.64,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     18.24,
+     8.64
+    ],
+    "total_power_kw": 644.7,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s36_remove_and_fail",
+   "group": "remove_and_fail",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 0.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    10.9,
+    6.5,
+    13.1,
+    11.5,
+    8.8,
+    10.4
+   ],
+   "remove": [
+    "Rack_55"
+   ],
+   "check": {
+    "racks": 59,
+    "supply_m3s": 56.64,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     8.64
+    ],
+    "total_power_kw": 601.6,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s37_remove_and_fail",
+   "group": "remove_and_fail",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 0.0,
+    "CRAC_05": 0.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    13.0,
+    6.3,
+    7.0,
+    12.8,
+    12.5,
+    7.0
+   ],
+   "remove": [
+    "Rack_19",
+    "Rack_31"
+   ],
+   "check": {
+    "racks": 58,
+    "supply_m3s": 54.72,
+    "leak_m3s": [
+     0.48,
+     0.0,
+     0.0,
+     0.48
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     18.24,
+     18.24,
+     9.6
+    ],
+    "total_power_kw": 566.9,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s38_remove_and_fail",
+   "group": "remove_and_fail",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 0.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 0.0
+   },
+   "row_power_kw": [
+    10.8,
+    10.4,
+    13.4,
+    9.0,
+    12.2,
+    8.1
+   ],
+   "remove": [
+    "Rack_19",
+    "Rack_32"
+   ],
+   "check": {
+    "racks": 58,
+    "supply_m3s": 46.08,
+    "leak_m3s": [
+     0.0,
+     9.12,
+     0.0,
+     0.48
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     18.24,
+     18.24,
+     9.6
+    ],
+    "total_power_kw": 619.6,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s39_remove_and_fail",
+   "group": "remove_and_fail",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 0.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 0.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    13.4,
+    8.4,
+    11.4,
+    10.2,
+    8.2,
+    12.4
+   ],
+   "remove": [
+    "Rack_31",
+    "Rack_47",
+    "Rack_51"
+   ],
+   "check": {
+    "racks": 57,
+    "supply_m3s": 45.12,
+    "leak_m3s": [
+     0.0,
+     9.6,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     17.28,
+     8.64
+    ],
+    "total_power_kw": 609.2,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s40_remove_and_fail",
+   "group": "remove_and_fail",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 0.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    13.6,
+    11.8,
+    6.5,
+    13.5,
+    10.9,
+    12.1
+   ],
+   "remove": [
+    "Rack_60"
+   ],
+   "check": {
+    "racks": 59,
+    "supply_m3s": 47.04,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     9.6,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     8.64
+    ],
+    "total_power_kw": 671.9,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s41_same_aisle_two_off",
+   "group": "same_aisle_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 0.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 0.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    13.1,
+    9.9,
+    10.9,
+    8.3,
+    8.9,
+    13.1
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 38.4,
+    "leak_m3s": [
+     0.0,
+     19.2,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s42_same_aisle_two_off",
+   "group": "same_aisle_two_off",
+   "fan": {
+    "CRAC_01": 0.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 0.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    11.6,
+    8.7,
+    13.3,
+    11.6,
+    10.1,
+    13.3
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     9.6,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s43_same_aisle_two_off",
+   "group": "same_aisle_two_off",
+   "fan": {
+    "CRAC_01": 0.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 0.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    8.1,
+    6.9,
+    7.3,
+    7.4,
+    6.9,
+    8.0
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     9.6,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s44_same_aisle_two_off",
+   "group": "same_aisle_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 0.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 0.0
+   },
+   "row_power_kw": [
+    8.7,
+    7.9,
+    10.7,
+    8.5,
+    8.9,
+    6.0
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     9.6
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s45_same_aisle_two_off",
+   "group": "same_aisle_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 0.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 0.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    10.9,
+    7.5,
+    13.0,
+    11.8,
+    10.3,
+    9.0
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 38.4,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     19.2,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s46_same_aisle_two_off",
+   "group": "same_aisle_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 0.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 0.0
+   },
+   "row_power_kw": [
+    8.3,
+    11.3,
+    12.2,
+    7.2,
+    12.2,
+    12.4
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     9.6
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s47_remove_and_fail",
+   "group": "remove_and_fail",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 0.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 0.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    10.2,
+    8.9,
+    12.5,
+    8.9,
+    6.5,
+    11.8
+   ],
+   "remove": [
+    "Rack_47"
+   ],
+   "check": {
+    "racks": 59,
+    "supply_m3s": 37.44,
+    "leak_m3s": [
+     0.0,
+     19.2,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     18.24,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s48_remove_and_fail",
+   "group": "remove_and_fail",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 0.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 0.0
+   },
+   "row_power_kw": [
+    13.0,
+    6.8,
+    9.9,
+    6.9,
+    11.7,
+    8.7
+   ],
+   "remove": [
+    "Rack_58",
+    "Rack_59",
+    "Rack_60"
+   ],
+   "check": {
+    "racks": 57,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     6.72
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     6.72
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s49_remove_and_fail",
+   "group": "remove_and_fail",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 0.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    9.2,
+    6.3,
+    11.6,
+    6.9,
+    12.1,
+    11.2
+   ],
+   "remove": [
+    "Rack_06",
+    "Rack_07"
+   ],
+   "check": {
+    "racks": 58,
+    "supply_m3s": 46.08,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     9.6,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     7.68,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s50_remove_and_fail",
+   "group": "remove_and_fail",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 0.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    6.8,
+    9.0,
+    13.0,
+    11.5,
+    6.3,
+    11.1
+   ],
+   "remove": [
+    "Rack_23",
+    "Rack_24",
+    "Rack_25"
+   ],
+   "check": {
+    "racks": 57,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     0.0,
+     6.72,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     16.32,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s51_remove_and_fail",
+   "group": "remove_and_fail",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 0.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    13.2,
+    7.7,
+    6.1,
+    13.8,
+    12.3,
+    6.5
+   ],
+   "remove": [
+    "Rack_36",
+    "Rack_37",
+    "Rack_38"
+   ],
+   "check": {
+    "racks": 57,
+    "supply_m3s": 54.72,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     16.32,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s52_remove_and_fail",
+   "group": "remove_and_fail",
+   "fan": {
+    "CRAC_01": 0.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    8.2,
+    11.0,
+    10.8,
+    9.5,
+    7.6,
+    7.9
+   ],
+   "remove": [
+    "Rack_38",
+    "Rack_39"
+   ],
+   "check": {
+    "racks": 58,
+    "supply_m3s": 55.68,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     17.28,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s53_one_crac_off_high_power",
+   "group": "one_crac_off_high_power",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 0.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    13.7,
+    12.1,
+    12.8,
+    12.9,
+    11.6,
+    11.4
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 57.6,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s54_one_crac_off_high_power",
+   "group": "one_crac_off_high_power",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 0.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    11.0,
+    11.3,
+    13.6,
+    12.5,
+    11.0,
+    12.8
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     9.6,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s55_one_crac_off_high_power",
+   "group": "one_crac_off_high_power",
+   "fan": {
+    "CRAC_01": 0.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    11.4,
+    11.3,
+    12.1,
+    11.6,
+    11.6,
+    13.7
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 57.6,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s56_one_crac_off_high_power",
+   "group": "one_crac_off_high_power",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 0.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    11.1,
+    12.0,
+    13.4,
+    13.3,
+    11.1,
+    12.8
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     9.6,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s57_fan_derated_deep",
+   "group": "fan_derated_deep",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 0.16,
+    "CRAC_04": 0.26,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    6.7,
+    10.5,
+    9.4,
+    12.6,
+    7.1,
+    10.4
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 47.23,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     8.06,
+     2.3
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s58_fan_derated_deep",
+   "group": "fan_derated_deep",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 0.44,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    11.5,
+    10.5,
+    11.6,
+    12.9,
+    10.5,
+    11.4
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 52.22,
+    "leak_m3s": [
+     0.0,
+     5.38,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s59_fan_derated_deep",
+   "group": "fan_derated_deep",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 0.29,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 0.39
+   },
+   "row_power_kw": [
+    11.7,
+    11.4,
+    8.0,
+    7.1,
+    7.2,
+    10.5
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 54.53,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     3.07
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s60_fan_derated_deep",
+   "group": "fan_derated_deep",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 0.21,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    8.5,
+    6.5,
+    12.5,
+    13.1,
+    11.9,
+    12.3
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 54.82,
+    "leak_m3s": [
+     2.78,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s61_normal_low_load",
+   "group": "normal_low_load",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    4.1,
+    4.0,
+    4.2,
+    4.5,
+    4.6,
+    4.3
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 57.6,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s62_normal_low_load",
+   "group": "normal_low_load",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    5.3,
+    5.2,
+    4.8,
+    4.7,
+    5.1,
+    4.8
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 57.6,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s63_normal_low_load",
+   "group": "normal_low_load",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    5.9,
+    5.4,
+    5.5,
+    6.0,
+    5.7,
+    5.2
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 57.6,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s64_one_crac_off_low_load",
+   "group": "one_crac_off_low_load",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 0.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    5.3,
+    4.3,
+    5.6,
+    4.7,
+    4.2,
+    5.1
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     9.6,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s65_one_crac_off_low_load",
+   "group": "one_crac_off_low_load",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 0.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    4.3,
+    4.3,
+    4.8,
+    6.0,
+    4.5,
+    4.2
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 57.6,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s66_fan_derated_low_load",
+   "group": "fan_derated_low_load",
+   "fan": {
+    "CRAC_01": 0.38,
+    "CRAC_02": 1.0,
+    "CRAC_03": 0.55,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    5.7,
+    4.8,
+    4.4,
+    4.8,
+    5.7,
+    5.3
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 52.13,
+    "leak_m3s": [
+     1.15,
+     0.0,
+     4.32,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s67_fan_derated_low_load",
+   "group": "fan_derated_low_load",
+   "fan": {
+    "CRAC_01": 0.54,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 0.57,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    4.8,
+    5.0,
+    5.6,
+    5.8,
+    4.9,
+    5.9
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 53.47,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     4.13,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s68_same_aisle_two_off_low_load",
+   "group": "same_aisle_two_off_low_load",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 0.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 0.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    5.9,
+    5.0,
+    4.8,
+    5.1,
+    5.4,
+    5.3
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 38.4,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     19.2,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "holdout_A_normal",
+   "group": "holdout",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+   ],
+   "remove": [],
+   "existing_of": "rack_inlet_normal.csv",
+   "check": {
+    "racks": 60,
+    "supply_m3s": 57.6,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 600.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "was_holdout": true,
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "holdout_B_crac02_06_off",
+   "group": "holdout",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 0.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 0.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+   ],
+   "remove": [],
+   "existing_of": "rack_inlet_crac02_06_off.csv",
+   "check": {
+    "racks": 60,
+    "supply_m3s": 38.4,
+    "leak_m3s": [
+     0.0,
+     19.2,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 600.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "was_holdout": true,
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "holdout_D_crac02_off",
+   "group": "holdout",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 0.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+   ],
+   "remove": [],
+   "existing_of": "rack_inlet_crac02_off.csv",
+   "check": {
+    "racks": 60,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     0.0,
+     9.6,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 600.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "was_holdout": true,
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "holdout_E_rm05_06_crac02_06_off",
+   "group": "holdout",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 0.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 0.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+   ],
+   "remove": [
+    "Rack_05",
+    "Rack_06"
+   ],
+   "existing_of": "rack_inlet_rm05_06_crac02_06_off.csv",
+   "check": {
+    "racks": 58,
+    "supply_m3s": 36.48,
+    "leak_m3s": [
+     0.0,
+     19.2,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     7.68,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "total_power_kw": 580.0,
+    "ok": true
+   },
+   "source_spec": "samples.json",
+   "was_holdout": true,
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s69_remove_two_off",
+   "group": "remove_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 0.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 0.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    9.4,
+    7.4,
+    7.3,
+    6.1,
+    11.1,
+    10.9
+   ],
+   "remove": [
+    "Rack_25",
+    "Rack_26"
+   ],
+   "check": {
+    "racks": 58,
+    "supply_m3s": 38.4,
+    "leak_m3s": [
+     0.0,
+     17.28,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     17.28,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples_v4.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s70_remove_two_off",
+   "group": "remove_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 0.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 0.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    11.4,
+    11.7,
+    6.1,
+    9.5,
+    12.4,
+    9.8
+   ],
+   "remove": [
+    "Rack_35",
+    "Rack_36"
+   ],
+   "check": {
+    "racks": 58,
+    "supply_m3s": 38.4,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     17.28,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     17.28,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples_v4.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s71_remove_two_off",
+   "group": "remove_two_off",
+   "fan": {
+    "CRAC_01": 0.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 0.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    13.4,
+    11.2,
+    9.5,
+    6.5,
+    10.3,
+    10.6
+   ],
+   "remove": [
+    "Rack_09",
+    "Rack_10"
+   ],
+   "check": {
+    "racks": 58,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     7.68,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     7.68,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples_v4.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s72_remove_two_off",
+   "group": "remove_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 0.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 0.0
+   },
+   "row_power_kw": [
+    12.4,
+    13.8,
+    8.2,
+    8.9,
+    10.3,
+    11.8
+   ],
+   "remove": [
+    "Rack_44",
+    "Rack_45",
+    "Rack_46"
+   ],
+   "check": {
+    "racks": 57,
+    "supply_m3s": 45.12,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     9.6
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     16.32,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples_v4.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s73_remove_two_off",
+   "group": "remove_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 0.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 0.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    13.7,
+    12.9,
+    13.1,
+    13.1,
+    13.9,
+    11.5
+   ],
+   "remove": [
+    "Rack_11"
+   ],
+   "check": {
+    "racks": 59,
+    "supply_m3s": 37.44,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     19.2,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     18.24,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples_v4.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s74_remove_two_off",
+   "group": "remove_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 0.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 0.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    14.0,
+    11.1,
+    13.5,
+    7.8,
+    12.6,
+    7.7
+   ],
+   "remove": [
+    "Rack_58",
+    "Rack_59",
+    "Rack_60"
+   ],
+   "check": {
+    "racks": 57,
+    "supply_m3s": 35.52,
+    "leak_m3s": [
+     0.0,
+     19.2,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     6.72
+    ],
+    "ok": true
+   },
+   "source_spec": "samples_v4.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s75_remove_two_off",
+   "group": "remove_two_off",
+   "fan": {
+    "CRAC_01": 0.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 0.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    11.6,
+    13.7,
+    13.0,
+    11.5,
+    11.7,
+    8.7
+   ],
+   "remove": [
+    "Rack_42"
+   ],
+   "check": {
+    "racks": 59,
+    "supply_m3s": 47.04,
+    "leak_m3s": [
+     9.6,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     18.24,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples_v5.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s76_remove_two_off",
+   "group": "remove_two_off",
+   "fan": {
+    "CRAC_01": 0.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 0.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    13.4,
+    6.7,
+    11.9,
+    12.2,
+    12.6,
+    7.1
+   ],
+   "remove": [
+    "Rack_12",
+    "Rack_13"
+   ],
+   "check": {
+    "racks": 58,
+    "supply_m3s": 46.08,
+    "leak_m3s": [
+     9.6,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     17.28,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples_v5.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s77_remove_two_off",
+   "group": "remove_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 0.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 0.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    12.9,
+    13.8,
+    8.6,
+    8.9,
+    12.6,
+    13.8
+   ],
+   "remove": [
+    "Rack_23",
+    "Rack_24",
+    "Rack_25"
+   ],
+   "check": {
+    "racks": 57,
+    "supply_m3s": 38.4,
+    "leak_m3s": [
+     0.0,
+     16.32,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     16.32,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples_v5.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s78_remove_two_off",
+   "group": "remove_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 0.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 0.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    10.2,
+    8.3,
+    10.6,
+    10.1,
+    12.3,
+    11.2
+   ],
+   "remove": [
+    "Rack_43",
+    "Rack_44",
+    "Rack_45"
+   ],
+   "check": {
+    "racks": 57,
+    "supply_m3s": 35.52,
+    "leak_m3s": [
+     0.0,
+     19.2,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     16.32,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples_v5.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s79_remove_two_off",
+   "group": "remove_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 0.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 0.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    10.8,
+    13.5,
+    6.6,
+    10.1,
+    13.6,
+    12.6
+   ],
+   "remove": [
+    "Rack_13",
+    "Rack_14",
+    "Rack_15"
+   ],
+   "check": {
+    "racks": 57,
+    "supply_m3s": 35.52,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     19.2,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     16.32,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples_v5.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s80_remove_two_off",
+   "group": "remove_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 0.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 0.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    12.9,
+    8.6,
+    11.4,
+    12.0,
+    11.6,
+    9.8
+   ],
+   "remove": [
+    "Rack_03",
+    "Rack_04"
+   ],
+   "check": {
+    "racks": 58,
+    "supply_m3s": 36.48,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     19.2,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     7.68,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples_v5.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s81_remove_two_off",
+   "group": "remove_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 0.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 0.0
+   },
+   "row_power_kw": [
+    9.1,
+    7.1,
+    9.5,
+    11.3,
+    10.2,
+    7.8
+   ],
+   "remove": [
+    "Rack_01",
+    "Rack_02",
+    "Rack_03"
+   ],
+   "check": {
+    "racks": 57,
+    "supply_m3s": 45.12,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     9.6
+    ],
+    "aisle_exhaust_m3s": [
+     6.72,
+     19.2,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples_v5.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s82_remove_two_off",
+   "group": "remove_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 0.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 0.0
+   },
+   "row_power_kw": [
+    6.1,
+    13.0,
+    9.6,
+    6.7,
+    11.2,
+    9.8
+   ],
+   "remove": [
+    "Rack_52",
+    "Rack_53",
+    "Rack_54"
+   ],
+   "check": {
+    "racks": 57,
+    "supply_m3s": 48.0,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     6.72
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     6.72
+    ],
+    "ok": true
+   },
+   "source_spec": "samples_v5.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s83_remove_diff_two_off",
+   "group": "remove_diff_two_off",
+   "fan": {
+    "CRAC_01": 0.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 0.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    9.4,
+    11.9,
+    13.4,
+    7.7,
+    6.4,
+    9.7
+   ],
+   "remove": [
+    "Rack_54",
+    "Rack_55",
+    "Rack_56"
+   ],
+   "check": {
+    "racks": 57,
+    "supply_m3s": 45.12,
+    "leak_m3s": [
+     0.0,
+     9.6,
+     0.0,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     19.2,
+     6.72
+    ],
+    "ok": true
+   },
+   "source_spec": "samples_v5.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s84_remove_diff_two_off",
+   "group": "remove_diff_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 0.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 0.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    6.8,
+    12.7,
+    9.4,
+    6.6,
+    10.5,
+    8.5
+   ],
+   "remove": [
+    "Rack_38",
+    "Rack_39"
+   ],
+   "check": {
+    "racks": 58,
+    "supply_m3s": 38.4,
+    "leak_m3s": [
+     0.0,
+     9.6,
+     7.68,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     17.28,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples_v5.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s85_remove_diff_two_off",
+   "group": "remove_diff_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 0.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 0.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    7.7,
+    13.2,
+    8.8,
+    7.2,
+    6.9,
+    7.4
+   ],
+   "remove": [
+    "Rack_29"
+   ],
+   "check": {
+    "racks": 59,
+    "supply_m3s": 47.04,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     9.6,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     18.24,
+     19.2,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples_v5.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "s86_remove_diff_two_off",
+   "group": "remove_diff_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 0.0,
+    "CRAC_03": 0.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    7.2,
+    8.6,
+    12.5,
+    7.5,
+    11.2,
+    13.8
+   ],
+   "remove": [
+    "Rack_35",
+    "Rack_36"
+   ],
+   "check": {
+    "racks": 58,
+    "supply_m3s": 38.4,
+    "leak_m3s": [
+     0.0,
+     9.6,
+     7.68,
+     0.0
+    ],
+    "aisle_exhaust_m3s": [
+     9.6,
+     19.2,
+     17.28,
+     9.6
+    ],
+    "ok": true
+   },
+   "source_spec": "samples_v5.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "u01_normal",
+   "group": "normal",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    12.4,
+    9.0,
+    9.8,
+    8.1,
+    9.1,
+    7.3
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 43.2,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "total_power_kw": 557.0,
+    "ok": true
+   },
+   "source_spec": "samples_unseen.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "u02_one_crac_off",
+   "group": "one_crac_off",
+   "fan": {
+    "CRAC_01": 0.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    7.9,
+    10.6,
+    12.2,
+    13.7,
+    10.0,
+    12.9
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 43.2,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "total_power_kw": 673.0,
+    "ok": true
+   },
+   "source_spec": "samples_unseen.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "u03_one_crac_off",
+   "group": "one_crac_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 0.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    13.9,
+    9.6,
+    12.7,
+    10.8,
+    10.4,
+    10.3
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 43.2,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "total_power_kw": 677.0,
+    "ok": true
+   },
+   "source_spec": "samples_unseen.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "u04_same_aisle_two_off",
+   "group": "same_aisle_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 0.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 0.0
+   },
+   "row_power_kw": [
+    7.7,
+    12.9,
+    11.4,
+    7.3,
+    8.9,
+    6.6
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 43.2,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "total_power_kw": 548.0,
+    "ok": true
+   },
+   "source_spec": "samples_unseen.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "u05_same_aisle_two_off",
+   "group": "same_aisle_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 0.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 0.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    9.1,
+    9.3,
+    7.7,
+    10.2,
+    10.0,
+    12.9
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 43.2,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "total_power_kw": 592.0,
+    "ok": true
+   },
+   "source_spec": "samples_unseen.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "u06_diff_aisle_two_off",
+   "group": "diff_aisle_two_off",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 0.0,
+    "CRAC_03": 0.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    13.9,
+    8.8,
+    8.6,
+    8.4,
+    6.4,
+    11.3
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 43.2,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "total_power_kw": 574.0,
+    "ok": true
+   },
+   "source_spec": "samples_unseen.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "u07_diff_aisle_two_off",
+   "group": "diff_aisle_two_off",
+   "fan": {
+    "CRAC_01": 0.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 0.0
+   },
+   "row_power_kw": [
+    7.1,
+    13.4,
+    8.2,
+    8.1,
+    6.1,
+    13.0
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 43.2,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "total_power_kw": 559.0,
+    "ok": true
+   },
+   "source_spec": "samples_unseen.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "u08_fan_derated",
+   "group": "fan_derated",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 0.38,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 0.59,
+    "CRAC_07": 0.33,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    8.7,
+    11.8,
+    9.2,
+    12.6,
+    8.7,
+    10.8
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 43.2,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "total_power_kw": 618.0,
+    "ok": true
+   },
+   "source_spec": "samples_unseen.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "u09_fan_derated",
+   "group": "fan_derated",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 0.38,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 0.46,
+    "CRAC_06": 0.34,
+    "CRAC_07": 0.73,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    6.5,
+    10.2,
+    8.2,
+    6.6,
+    9.2,
+    9.2
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 42.55,
+    "leak_m3s": [
+     0.65,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "total_power_kw": 499.0,
+    "ok": true
+   },
+   "source_spec": "samples_unseen.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "u10_fan_derated_deep",
+   "group": "fan_derated_deep",
+   "fan": {
+    "CRAC_01": 0.43,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 0.25,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    13.3,
+    9.0,
+    7.2,
+    11.3,
+    11.4,
+    10.4
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 43.2,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "total_power_kw": 626.0,
+    "ok": true
+   },
+   "source_spec": "samples_unseen.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "u11_remove_and_fail",
+   "group": "remove_and_fail",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 0.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    6.3,
+    8.0,
+    7.5,
+    12.3,
+    10.8,
+    11.9
+   ],
+   "remove": [
+    "Rack_46",
+    "Rack_47"
+   ],
+   "check": {
+    "racks": 58,
+    "supply_m3s": 41.76,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "total_power_kw": 546.4,
+    "ok": true
+   },
+   "source_spec": "samples_unseen.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "id": "u12_one_crac_off_low_load",
+   "group": "one_crac_off_low_load",
+   "fan": {
+    "CRAC_01": 1.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 0.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    5.4,
+    5.2,
+    4.4,
+    5.8,
+    5.9,
+    5.6
+   ],
+   "remove": [],
+   "check": {
+    "racks": 60,
+    "supply_m3s": 43.2,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "total_power_kw": 323.0,
+    "ok": true
+   },
+   "source_spec": "samples_unseen.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  },
+  {
+   "group": "supply_shift",
+   "fan": {
+    "CRAC_01": 0.0,
+    "CRAC_02": 1.0,
+    "CRAC_03": 1.0,
+    "CRAC_04": 1.0,
+    "CRAC_05": 1.0,
+    "CRAC_06": 1.0,
+    "CRAC_07": 1.0,
+    "CRAC_08": 1.0
+   },
+   "row_power_kw": [
+    7.9,
+    10.6,
+    12.2,
+    13.7,
+    10.0,
+    12.9
+   ],
+   "remove": [],
+   "id": "u13_supply_24",
+   "t_supply": 24.0,
+   "pair": "u02_one_crac_off",
+   "check": {
+    "racks": 60,
+    "supply_m3s": 43.2,
+    "leak_m3s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "total_power_kw": 673.0,
+    "ok": true
+   },
+   "source_spec": "samples_unseen.json",
+   "rack_plates": true,
+   "ceil_porous": true
+  }
+ ]
+}
