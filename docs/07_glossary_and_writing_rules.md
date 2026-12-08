@@ -65,6 +65,7 @@
 | 가상 센서 | 시뮬레이션 결과에서 센서 위치의 값을 읽어 센서 값으로 만드는 것 |
 | NanoVDB | VDB 부피 데이터의 GPU용 형식. Warp가 저장한다. |
 | 격자 의존성 | 계산 공간을 나누는 칸 크기를 바꿨을 때 결과가 얼마나 달라지는지. 많이 달라지면 기준 답 자체에 그만큼 불확실성이 있다(`experiments/results/V3_grid_dependence.md`) |
+| 난류 확산 | 난류 모델(k-epsilon)이 작은 소용돌이가 섞는 효과를 큰 확산 계수로 바꿔 넣은 것. 다공질 랙 경계에서는 이 계수가 커서 랙 안 열이 면을 건너 퍼진다(`experiments/results/V4_rack_enclosure.md`) |
 | Kit (Omniverse Kit) | Omniverse 앱을 만드는 개발 기반 |
 | 1인칭 | 사람의 눈높이에서 보는 시점 |
 | 나이아가라(Niagara) | Unreal의 시각 효과(입자) 도구 |
