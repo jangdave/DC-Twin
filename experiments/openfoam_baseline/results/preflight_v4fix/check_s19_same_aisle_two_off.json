@@ -1,0 +1,28 @@
+{
+ "run": "/home/yungi/foam_runs/pre_cases_v4fix_s19_same_aisle_two_off",
+ "rack_plates": true,
+ "ceil_cold_open": 0.02,
+ "fail": [],
+ "balance_ratio": 0.0,
+ "end_minus_middle_C": 2.94,
+ "time": "3500",
+ "leak_kW": {
+  "top_adv": 0.0,
+  "top_diff": 0.0,
+  "side_adv": 0.0,
+  "side_diff": 0.0,
+  "front_diff": 0.43
+ },
+ "leak_total_kW": 0.43,
+ "leak_ratio": 0.0007,
+ "leak_top_racks": {
+  "Rack_22": 0.02,
+  "Rack_29": 0.02,
+  "Rack_42": 0.02,
+  "Rack_49": 0.02,
+  "Rack_52": 0.02
+ },
+ "rmse_vs_ref_C": 0.55,
+ "rmse_vs_ours_C": 1.51,
+ "ok": true
+}
