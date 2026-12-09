@@ -43,7 +43,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s15_same_aisle_two_off",
@@ -87,7 +88,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s05_one_crac_off",
@@ -131,7 +133,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s02_normal",
@@ -175,7 +178,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s03_normal",
@@ -219,7 +223,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s04_normal",
@@ -263,7 +268,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s06_one_crac_off",
@@ -307,7 +313,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s07_one_crac_off",
@@ -351,7 +358,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s08_one_crac_off",
@@ -395,7 +403,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s09_one_crac_off",
@@ -439,7 +448,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s10_one_crac_off",
@@ -483,7 +493,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s11_one_crac_off",
@@ -527,7 +538,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s12_one_crac_off",
@@ -571,7 +583,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s13_one_crac_off",
@@ -615,7 +628,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s14_one_crac_off",
@@ -659,7 +673,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s16_same_aisle_two_off",
@@ -703,7 +718,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s17_same_aisle_two_off",
@@ -747,7 +763,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s18_same_aisle_two_off",
@@ -791,7 +808,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s19_same_aisle_two_off",
@@ -835,7 +853,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s20_same_aisle_two_off",
@@ -879,7 +898,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s21_same_aisle_two_off",
@@ -923,7 +943,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s22_same_aisle_two_off",
@@ -967,7 +988,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s23_diff_aisle_two_off",
@@ -1011,7 +1033,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s24_diff_aisle_two_off",
@@ -1055,7 +1078,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s25_diff_aisle_two_off",
@@ -1099,7 +1123,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s26_diff_aisle_two_off",
@@ -1143,7 +1168,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s27_diff_aisle_two_off",
@@ -1187,7 +1213,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s28_diff_aisle_two_off",
@@ -1231,7 +1258,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s29_fan_derated",
@@ -1275,7 +1303,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s30_fan_derated",
@@ -1319,7 +1348,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s31_fan_derated",
@@ -1363,7 +1393,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s32_fan_derated",
@@ -1407,7 +1438,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s33_fan_derated",
@@ -1451,7 +1483,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s34_fan_derated",
@@ -1495,7 +1528,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s35_remove_and_fail",
@@ -1542,7 +1576,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s36_remove_and_fail",
@@ -1588,7 +1623,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s37_remove_and_fail",
@@ -1635,7 +1671,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s38_remove_and_fail",
@@ -1682,7 +1719,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s39_remove_and_fail",
@@ -1730,7 +1768,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s40_remove_and_fail",
@@ -1776,7 +1815,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s41_same_aisle_two_off",
@@ -1819,7 +1859,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s42_same_aisle_two_off",
@@ -1862,7 +1903,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s43_same_aisle_two_off",
@@ -1905,7 +1947,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s44_same_aisle_two_off",
@@ -1948,7 +1991,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s45_same_aisle_two_off",
@@ -1991,7 +2035,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s46_same_aisle_two_off",
@@ -2034,7 +2079,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s47_remove_and_fail",
@@ -2079,7 +2125,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s48_remove_and_fail",
@@ -2126,7 +2173,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s49_remove_and_fail",
@@ -2172,7 +2220,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s50_remove_and_fail",
@@ -2219,7 +2268,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s51_remove_and_fail",
@@ -2266,7 +2316,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s52_remove_and_fail",
@@ -2312,7 +2363,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s53_one_crac_off_high_power",
@@ -2355,7 +2407,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s54_one_crac_off_high_power",
@@ -2398,7 +2451,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s55_one_crac_off_high_power",
@@ -2441,7 +2495,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s56_one_crac_off_high_power",
@@ -2484,7 +2539,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s57_fan_derated_deep",
@@ -2527,7 +2583,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s58_fan_derated_deep",
@@ -2570,7 +2627,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s59_fan_derated_deep",
@@ -2613,7 +2671,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s60_fan_derated_deep",
@@ -2656,7 +2715,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s61_normal_low_load",
@@ -2699,7 +2759,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s62_normal_low_load",
@@ -2742,7 +2803,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s63_normal_low_load",
@@ -2785,7 +2847,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s64_one_crac_off_low_load",
@@ -2828,7 +2891,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s65_one_crac_off_low_load",
@@ -2871,7 +2935,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s66_fan_derated_low_load",
@@ -2914,7 +2979,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s67_fan_derated_low_load",
@@ -2957,7 +3023,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s68_same_aisle_two_off_low_load",
@@ -3000,7 +3067,8 @@
    },
    "source_spec": "samples.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "holdout_A_normal",
@@ -3046,7 +3114,8 @@
    "source_spec": "samples.json",
    "was_holdout": true,
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "holdout_B_crac02_06_off",
@@ -3092,7 +3161,8 @@
    "source_spec": "samples.json",
    "was_holdout": true,
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "holdout_D_crac02_off",
@@ -3138,7 +3208,8 @@
    "source_spec": "samples.json",
    "was_holdout": true,
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "holdout_E_rm05_06_crac02_06_off",
@@ -3187,7 +3258,8 @@
    "source_spec": "samples.json",
    "was_holdout": true,
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s69_remove_two_off",
@@ -3233,7 +3305,8 @@
    },
    "source_spec": "samples_v4.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s70_remove_two_off",
@@ -3279,7 +3352,8 @@
    },
    "source_spec": "samples_v4.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s71_remove_two_off",
@@ -3325,7 +3399,8 @@
    },
    "source_spec": "samples_v4.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s72_remove_two_off",
@@ -3372,7 +3447,8 @@
    },
    "source_spec": "samples_v4.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s73_remove_two_off",
@@ -3417,7 +3493,8 @@
    },
    "source_spec": "samples_v4.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s74_remove_two_off",
@@ -3464,7 +3541,8 @@
    },
    "source_spec": "samples_v4.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s75_remove_two_off",
@@ -3509,7 +3587,8 @@
    },
    "source_spec": "samples_v5.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s76_remove_two_off",
@@ -3555,7 +3634,8 @@
    },
    "source_spec": "samples_v5.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s77_remove_two_off",
@@ -3602,7 +3682,8 @@
    },
    "source_spec": "samples_v5.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s78_remove_two_off",
@@ -3649,7 +3730,8 @@
    },
    "source_spec": "samples_v5.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s79_remove_two_off",
@@ -3696,7 +3778,8 @@
    },
    "source_spec": "samples_v5.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s80_remove_two_off",
@@ -3742,7 +3825,8 @@
    },
    "source_spec": "samples_v5.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s81_remove_two_off",
@@ -3789,7 +3873,8 @@
    },
    "source_spec": "samples_v5.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s82_remove_two_off",
@@ -3836,7 +3921,8 @@
    },
    "source_spec": "samples_v5.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s83_remove_diff_two_off",
@@ -3883,7 +3969,8 @@
    },
    "source_spec": "samples_v5.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s84_remove_diff_two_off",
@@ -3929,7 +4016,8 @@
    },
    "source_spec": "samples_v5.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s85_remove_diff_two_off",
@@ -3974,7 +4062,8 @@
    },
    "source_spec": "samples_v5.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "s86_remove_diff_two_off",
@@ -4020,7 +4109,8 @@
    },
    "source_spec": "samples_v5.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "u01_normal",
@@ -4058,7 +4148,8 @@
    },
    "source_spec": "samples_unseen.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "u02_one_crac_off",
@@ -4096,7 +4187,8 @@
    },
    "source_spec": "samples_unseen.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "u03_one_crac_off",
@@ -4134,7 +4226,8 @@
    },
    "source_spec": "samples_unseen.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "u04_same_aisle_two_off",
@@ -4172,7 +4265,8 @@
    },
    "source_spec": "samples_unseen.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "u05_same_aisle_two_off",
@@ -4210,7 +4304,8 @@
    },
    "source_spec": "samples_unseen.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "u06_diff_aisle_two_off",
@@ -4248,7 +4343,8 @@
    },
    "source_spec": "samples_unseen.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "u07_diff_aisle_two_off",
@@ -4286,7 +4382,8 @@
    },
    "source_spec": "samples_unseen.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "u08_fan_derated",
@@ -4324,7 +4421,8 @@
    },
    "source_spec": "samples_unseen.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "u09_fan_derated",
@@ -4362,7 +4460,8 @@
    },
    "source_spec": "samples_unseen.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "u10_fan_derated_deep",
@@ -4400,7 +4499,8 @@
    },
    "source_spec": "samples_unseen.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "u11_remove_and_fail",
@@ -4441,7 +4541,8 @@
    },
    "source_spec": "samples_unseen.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "id": "u12_one_crac_off_low_load",
@@ -4479,7 +4580,8 @@
    },
    "source_spec": "samples_unseen.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   },
   {
    "group": "supply_shift",
@@ -4519,7 +4621,8 @@
    },
    "source_spec": "samples_unseen.json",
    "rack_plates": true,
-   "ceil_porous": true
+   "ceil_porous": true,
+   "rack_heat_gap_m": 0.3
   }
  ]
 }

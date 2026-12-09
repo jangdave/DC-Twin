@@ -185,7 +185,8 @@ uv run --python 3.13 python ../openfoam_baseline/compare.py --rerun-ours --scena
 |---|---|
 | `surrogate/design_samples.py` | 시드 고정(20261021)으로 샘플 설계 + 유량 점검 -> `surrogate/samples.json` |
 | `surrogate/make_cases.py` | 샘플별 OpenFOAM 사례 정의(`--out-dir`로 정한 폴더의 `<id>/`, 약 7 MB) 생성. 폴더는 장면마다 다르다: 이중 바닥 전 `cases`, 기본 장면 `cases_rf`, CAC `cases_cac`, 최종 장면 CAC `cases_cac_final`(`--scene`). `gen_case.py --spec --sample --conservative` 사용. **저장소에는 올리지 않는다**(`surrogate/.gitignore`, 명세에서 다시 만들 수 있다) |
-| `surrogate/run_batch.py`, `start_batch.sh` | WSL에서 샘플을 하나씩 순서대로 계산(nice 5, 16코어, 반복 한도 3500), 끝난 샘플은 건너뛰어 이어서 실행 가능, 결과 필드는 삭제 |
+| `surrogate/run_batch.py`, `start_batch.sh` | WSL에서 샘플을 하나씩 순서대로 계산(nice 5, 16코어, 반복 한도 3500), 끝난 샘플은 건너뛰어 이어서 실행 가능, 결과 필드는 삭제. 해 풀이는 `sim/openfoam/solve_guard.py`로 띄워 원천항이 0칸이면 첫 반복에서 멈춘다. 사례마다 `check_case.py`로 점검해 `progress.json`의 `check`에 남기고, 실패하면 `check_failed`로 흐름장을 남긴 채 멈춘다(`keepalive.py`도 다시 시작하지 않음, `--no-check`로 끔) |
+| `surrogate/preflight.sh` | 긴 배치 전 사전 점검: 대표 사례를 흐름장을 남기며 돌리고 `sim/openfoam/check_case.py`로 점검(`EVERY=500`이면 중간 저장 시각의 센서 값 흔들림도 `hist_<id>.csv`로). 통과해야 배치를 시작한다(2026-12-09) |
 | `surrogate/keepalive.py` | Windows 쪽 감독 프로그램. WSL2 가상 머신이 유휴로 내려가 계산이 죽는 것을 막고, 죽으면 다시 시작 |
 | `surrogate/ours_batch.py` | 학습 샘플과 보류 4개를 우리 솔버로 계산(`--res` 폴더의 `ours_<id>.csv`, `--scene`으로 장면). 결과 폴더: 이중 바닥 전 `results/surrogate`, 기본 장면 `results/surrogate_rf`, CAC `results/surrogate_cac`, 최종 장면 HAC `results/surrogate_ceil`, 최종 장면 CAC `results/surrogate_cac_final`(추가 샘플은 폴더 이름 뒤 `_v4`, `_v5`) |
 | `surrogate/design_samples_unseen.py`, `samples_unseen.json`, `results/surrogate_unseen` | V2 검증용 처음 보는 조건 12개 + 급기 24도 1개(시험 전용, 학습에 넣지 않음). 평가는 `experiments/surrogate_model/evaluate_unseen.py`, 결과는 `experiments/results/V2_unseen_conditions.md` |

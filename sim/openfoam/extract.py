@@ -9,6 +9,7 @@
  - <접두>_summary.json  : 평균, 최대, 줄 끝/가운데, 랙 안 속도, 에너지 수지 등
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -32,6 +33,9 @@ def rng(lo_cm, hi_cm, n):
 
 
 def latest():
+    # 환경변수 EXTRACT_TIME이 있으면 그 시각(중간 저장 시각의 값 흔들림 확인, preflight.sh), 없으면 마지막 시각
+    if os.environ.get("EXTRACT_TIME"):
+        return run / os.environ["EXTRACT_TIME"]
     ts = [d for d in run.iterdir() if d.is_dir() and d.name.replace(".", "").isdigit() and d.name != "0"]
     return max(ts, key=lambda d: float(d.name))
 
