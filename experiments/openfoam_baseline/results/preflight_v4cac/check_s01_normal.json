@@ -1,0 +1,28 @@
+{
+ "run": "/home/yungi/foam_runs/pre_cases_v4cac_s01_normal",
+ "rack_plates": true,
+ "ceil_cold_open": null,
+ "fail": [],
+ "balance_ratio": 0.001,
+ "end_minus_middle_C": 0.54,
+ "time": "3500",
+ "leak_kW": {
+  "top_adv": 0.0,
+  "top_diff": 0.0,
+  "side_adv": 0.0,
+  "side_diff": 0.0,
+  "front_diff": 0.52
+ },
+ "leak_total_kW": 0.52,
+ "leak_ratio": 0.0008,
+ "leak_top_racks": {
+  "Rack_12": 0.02,
+  "Rack_19": 0.02,
+  "Rack_32": 0.02,
+  "Rack_39": 0.02,
+  "Rack_42": 0.02
+ },
+ "rmse_vs_ref_C": 0.4,
+ "rmse_vs_ours_C": 0.36,
+ "ok": true
+}
