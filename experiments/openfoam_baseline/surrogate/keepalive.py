@@ -2,7 +2,7 @@
 이 감독 프로그램은 Windows 쪽에서 계속 살아 있으면서 20초마다 짧은 wsl 명령을 보내 가상 머신을 깨워 두고,
 run_batch.py가 없어졌는데 아직 끝나지 않았으면 다시 시작한다(run_batch.py는 끝난 샘플을 건너뛰고 이어서 한다).
 사용 (Windows, 분리 실행): python keepalive.py --cases <사례 폴더> --res <결과 폴더> [--spec 경로] [--init WSL 경로] — 로그 keepalive.log
-종료: 모든 샘플이 done/not_converged/failed 가 되면 자동 종료. 수동 종료는 이 파이썬 프로세스를 끄고 WSL에서 `pkill -f run_batch.py`.
+종료: 모든 샘플이 done/not_converged/failed 가 되거나, 기준 답 점검에 실패한 사례(check_failed)가 생기면 자동 종료. 수동 종료는 이 파이썬 프로세스를 끄고 WSL에서 `pkill -f run_batch.py`.
 """
 import argparse
 import json
@@ -53,6 +53,9 @@ def finished() -> bool:
         prog = json.loads(PROG.read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
         return False
+    if any(v.get("status") == "check_failed" for v in prog.values() if isinstance(v, dict)):
+        w("기준 답 점검 실패(check_failed): 다시 시작하지 않는다. progress.json과 check_<id>.json을 본다")
+        return True
     return all(prog.get(s["id"], {}).get("status") in ("done", "not_converged", "failed") for s in samples)
 
 

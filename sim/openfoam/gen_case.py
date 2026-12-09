@@ -58,6 +58,35 @@ def voxel(item, dx, shape):
 
 
 
+def rack_heat_box(rg, front, dx, shape, gap_m):
+    """랙 열을 넣는 칸 범위(V4): 랙 영역에서 앞면 쪽 gap_m(칸 단위로 반올림)을 뺀 나머지. gap_m이 0이면 랙 영역 전체.
+    다공질 랙 앞쪽 칸에 열을 넣으면 난류 확산이 들어오는 바람을 거슬러 랙 앞 칸을 데워 입구 온도가 약 0.3도 높게 나온다."""
+    b = list(voxel(rg, dx, shape))
+    ng = int(round(gap_m / dx))
+    if ng > 0:
+        axis, sign = front
+        lo, hi = b[2 * axis], b[2 * axis + 1]
+        if sign > 0:  # 앞면이 높은 쪽 끝
+            b[2 * axis + 1] = hi - ng
+        else:
+            b[2 * axis] = lo + ng
+        assert b[2 * axis + 1] - b[2 * axis] > 0, "열 칸이 남지 않는다"
+    return tuple(b)
+
+
+def rack_front_box(rg, front, dx, shape, gap_m):
+    """랙 영역에서 열을 넣지 않는 앞면 쪽 칸 범위(rack_heat_box의 나머지). gap_m이 0이면 None."""
+    full = list(voxel(rg, dx, shape)); hb = rack_heat_box(rg, front, dx, shape, gap_m)
+    if tuple(full) == hb:
+        return None
+    axis = front[0]
+    if hb[2 * axis] == full[2 * axis]:  # 열 칸이 낮은 쪽 끝부터: 앞 칸은 그 위
+        full[2 * axis] = hb[2 * axis + 1]
+    else:
+        full[2 * axis + 1] = hb[2 * axis]
+    return tuple(full)
+
+
 def rack_plate_boxes(hall_g, solids, dx, shape):
     """랙 판 칸 범위 목록(V4): 랙마다 맨 위 한 층, 그리고 옆 방향(앞뒤가 아닌 수평 축) 양쪽 중 바깥 칸이 다른 랙이나 고체가 아닌 쪽의 한 줄."""
     blocked = np.zeros(shape, dtype=bool)
@@ -98,6 +127,7 @@ def main() -> None:
     ap.add_argument("--sample", default=None, help="--spec이 샘플 목록일 때 고를 id")
     ap.add_argument("--rack-plates", action="store_true", help="랙 윗판과 줄 끝 옆판(랙 영역 안 바깥 한 칸을 고체로). 명세의 rack_plates와 같다(V4, experiments/results/V4_rack_enclosure.md)")
     ap.add_argument("--ceil-porous", action="store_true", help="냉기 통로 천장을 늘 틈 판으로. 명세의 ceil_porous와 같다(V2 3.3)")
+    ap.add_argument("--rack-heat-gap", type=float, default=None, help="랙 앞면 쪽 이 깊이(m)에는 열을 넣지 않는다. 명세의 rack_heat_gap_m과 같다(V4, 기본 0)")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
 
@@ -202,6 +232,7 @@ mergePatchPairs ();
     # 고체가 된 칸은 랙 영역에서 빠지고, 랙 열과 바람은 남은 칸으로 나눈다(V3의 고체 겹침 처리와 같음).
     rack_plates = a.rack_plates or (bool(spec.get("rack_plates", False)) if spec else False)
     plates = rack_plate_boxes(hall_g, solids, dx, lay.shape) if rack_plates else []
+    heat_gap = a.rack_heat_gap if a.rack_heat_gap is not None else (float(spec.get("rack_heat_gap_m", 0.0)) if spec else 0.0)
     for bx in plates:
         s += cell_action("solid", "cellSet", "add", Box(*bx, dx))
     s += "    { name fluid; type cellSet; action new; source cellToCell; sourceInfo { set solid; } }\n"
@@ -224,7 +255,12 @@ mergePatchPairs ();
     # 랙 영역(cellZone), 급기구 면, CRAC 회수 면
     s = head("dictionary", "topoSetDict") + "\nactions\n(\n"
     for i, r in enumerate(hall_g["racks"]):
-        s += cell_action(f"rack_{i+1:02d}", "cellZoneSet", "new", Box(*voxel(r, dx, lay.shape), dx))
+        # OpenFOAM에서 한 칸은 cellZone 하나에만 속한다. 앞면 쪽 열 없는 칸(--rack-heat-gap)은 겹치지 않는 영역 rack_NN_front로 나누고
+        # rack_NN은 열을 넣는 나머지 칸이다. 저항과 바람은 두 영역에 같게 준다(겹치게 만들면 rack_NN_heat가 비어 열이 0이 된다, 2026-12-09)
+        fb = rack_front_box(r, hall["racks"][i]["front"], dx, lay.shape, heat_gap) if heat_gap > 0 else None
+        s += cell_action(f"rack_{i+1:02d}", "cellZoneSet", "new", Box(*(rack_heat_box(r, hall["racks"][i]["front"], dx, lay.shape, heat_gap) if fb else voxel(r, dx, lay.shape)), dx))
+        if fb:
+            s += cell_action(f"rack_{i+1:02d}_front", "cellZoneSet", "new", Box(*fb, dx))
     if plenum:
         # 천공 타일 칸(다공질 저항을 준다)
         kd0, kf1 = lay.floor_k
@@ -331,14 +367,19 @@ RAS { RASModel kEpsilon; turbulence on; printCoeffs on; }
         zone_vol = nfluid * dx ** 3
         zone_area = zone_vol / ((xe - xs, ye - ys, ze - zs)[axis] * dx)
         tgt = [0.0, 0.0, 0.0]; tgt[axis] = -sign * flux / zone_area
-        rate = rack_kw[i] / (h.RHO_CP * zone_vol)  # K/s
+        # 열은 앞면 쪽 heat_gap을 뺀 칸에만(--rack-heat-gap). 이때도 고체가 아닌 칸의 부피로 나눠 랙 1기의 열이 같게 한다
+        hxs, hxe, hys, hye, hzs, hze = rack_heat_box(rg, r["front"], dx, lay.shape, heat_gap)
+        heat_vol = int((~solid_only[hxs:hxe, hys:hye, hzs:hze]).sum()) * dx ** 3
+        rate = rack_kw[i] / (h.RHO_CP * heat_vol)  # K/s
         z = f"rack_{i+1:02d}"
-        fo += f"""{z}_por
+        zones = [z] + ([f"{z}_front"] if rack_front_box(rg, r["front"], dx, lay.shape, heat_gap) else [])
+        for zz in zones:
+            fo += f"""{zz}_por
 {{
     type explicitPorositySource; active yes;
     explicitPorositySourceCoeffs
     {{
-        selectionMode cellZone; cellZone {z}; type DarcyForchheimer;
+        selectionMode cellZone; cellZone {zz}; type DarcyForchheimer;
         DarcyForchheimerCoeffs
         {{
             d d [0 -2 0 0 0 0 0] ({D_CROSS:g} {D_FLOW:g} {D_CROSS:g});
@@ -347,12 +388,13 @@ RAS { RASModel kEpsilon; turbulence on; printCoeffs on; }
         }}
     }}
 }}
-{z}_flow
+{zz}_flow
 {{
     type vectorSemiImplicitSource; active yes;
-    vectorSemiImplicitSourceCoeffs {{ selectionMode cellZone; cellZone {z}; volumeMode specific; injectionRateSuSp {{ U ({vec([NU * D_FLOW * t for t in tgt])} 0); }} }}
+    vectorSemiImplicitSourceCoeffs {{ selectionMode cellZone; cellZone {zz}; volumeMode specific; injectionRateSuSp {{ U ({vec([NU * D_FLOW * t for t in tgt])} 0); }} }}
 }}
-{z}_heat
+"""
+        fo += f"""{z}_heat
 {{
     type scalarSemiImplicitSource; active yes;
     scalarSemiImplicitSourceCoeffs {{ selectionMode cellZone; cellZone {z}; volumeMode specific; injectionRateSuSp {{ T ({rate:.6g} 0); }} }}
@@ -537,7 +579,7 @@ runTimeModifiable false;
     meta = {
         "scenario": a.scenario or fail, "fail": fail, "scene": str(scene), "racks": len(hall["racks"]), "vent_supply_m3s_per_cold_aisle": [round(x, 3) for x in vent_q], "dx": dx, "cells_total": int(np.prod(lay.shape)), "cells_fluid": int(lay.fluid.sum()),
         "crac_return_m3s": {n: round(float(x), 3) for n, x in zip(names, q)}, "supply_m3s": round(supply, 3),
-        "open_roofs": sorted(open_names), "ceil_cold_open": CEIL_COLD_OPEN if ceil_cold else None, "rack_plates": rack_plates, "power_kw": a.power, "total_power_kw": float(sum(rack_kw)), "fan": {n: float(v) for n, v in zip(names, fan)}, "sample": spec["id"] if spec else None, "buoyancy": not a.no_buoyancy, "conservative_relaxation": a.conservative, "scheme": a.scheme, "v_rack_ms": h.V_RACK,
+        "open_roofs": sorted(open_names), "ceil_cold_open": CEIL_COLD_OPEN if ceil_cold else None, "rack_plates": rack_plates, "rack_heat_gap_m": heat_gap, "power_kw": a.power, "total_power_kw": float(sum(rack_kw)), "fan": {n: float(v) for n, v in zip(names, fan)}, "sample": spec["id"] if spec else None, "buoyancy": not a.no_buoyancy, "conservative_relaxation": a.conservative, "scheme": a.scheme, "v_rack_ms": h.V_RACK,
         "darcy_d_flow_1_m2": D_FLOW, "darcy_d_cross_1_m2": D_CROSS,
         "plenum": plenum, "z_off_cm": z_off, "t_supply_c": t_sup, "crac_supply_m3s": dict(crac_sup) if plenum else None,
     }
