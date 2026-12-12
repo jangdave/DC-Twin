@@ -1,0 +1,40 @@
+{
+ "result_time": "2000",
+ "dx_m": 0.1,
+ "rack_inlet_anchor_C": {
+  "min": 18.04,
+  "mean": 18.54,
+  "max": 21.8,
+  "end_racks_mean": 19.98,
+  "middle_racks_mean": 18.18
+ },
+ "rack_inlet_front_layer_mean_C": {
+  "min": 18.04,
+  "mean": 18.48,
+  "max": 20.43,
+  "end_racks_mean": 19.4,
+  "middle_racks_mean": 18.24
+ },
+ "hottest_inlet_racks": [
+  "Rack_10",
+  "Rack_20",
+  "Rack_01",
+  "Rack_30",
+  "Rack_40"
+ ],
+ "rack_through_speed_ms": {
+  "target": 0.6,
+  "mean": 0.638,
+  "min": 0.623,
+  "max": 0.756
+ },
+ "rack_exhaust_front_to_back_rise_C_mean": 10.84,
+ "energy_balance_kW": {
+  "rack_heat_in": 560.0,
+  "carried_out_by_crac_returns": 559.9
+ },
+ "T_all_cells_C": {
+  "min": 18.0,
+  "max": 34.9
+ }
+}
