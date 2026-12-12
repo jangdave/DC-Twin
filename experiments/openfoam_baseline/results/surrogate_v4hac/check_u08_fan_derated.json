@@ -1,0 +1,26 @@
+{
+ "run": "/home/yungi/foam_runs/surrogate/u08_fan_derated",
+ "rack_plates": true,
+ "ceil_cold_open": 0.02,
+ "fail": [],
+ "balance_ratio": 0.0,
+ "end_minus_middle_C": 2.15,
+ "time": "2000",
+ "leak_kW": {
+  "top_adv": 0.0,
+  "top_diff": 0.0,
+  "side_adv": 0.0,
+  "side_diff": 0.0,
+  "front_diff": 0.41
+ },
+ "leak_total_kW": 0.41,
+ "leak_ratio": 0.0007,
+ "leak_top_racks": {
+  "Rack_12": 0.03,
+  "Rack_32": 0.03,
+  "Rack_09": 0.02,
+  "Rack_13": 0.02,
+  "Rack_19": 0.02
+ },
+ "ok": true
+}
