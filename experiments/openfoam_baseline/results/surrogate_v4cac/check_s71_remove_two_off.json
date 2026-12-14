@@ -1,0 +1,26 @@
+{
+ "run": "/home/yungi/foam_runs/surrogate/s71_remove_two_off",
+ "rack_plates": true,
+ "ceil_cold_open": null,
+ "fail": [],
+ "balance_ratio": 0.0037,
+ "end_minus_middle_C": 0.5,
+ "time": "1913",
+ "leak_kW": {
+  "top_adv": 0.0,
+  "top_diff": 0.0,
+  "side_adv": 0.0,
+  "side_diff": 0.0,
+  "front_diff": 0.55
+ },
+ "leak_total_kW": 0.55,
+ "leak_ratio": 0.0009,
+ "leak_top_racks": {
+  "Rack_02": 0.02,
+  "Rack_22": 0.02,
+  "Rack_23": 0.02,
+  "Rack_28": 0.02,
+  "Rack_29": 0.02
+ },
+ "ok": true
+}

@@ -1,14 +1,14 @@
 {
  "version": 1,
- "trained_at": "2026-11-20T17:06:31+00:00",
- "model_sha256": "bb059d8bf2d17999c1cb34b6d16081a5062dc4db94f2ffc1f739eae364bdeb95",
+ "trained_at": "2026-12-14T01:42:31+00:00",
+ "model_sha256": "83c32c32c80de3294a473688c46c4dcfabeef51bbb384a8e2f3278294b3aac9a",
  "samples_json_sha256": "56c756b1cf5585b79ac92b490635bcbb330628fdda173c9d13193a48cbc22983",
- "data_dir": "surrogate_ceil",
+ "data_dir": "surrogate_v4hac",
  "extra": [],
  "n_features": 25,
  "code": {
-  "git_commit": "8c42fa18d88cbc20516edb8faae05bc03b55df5d",
-  "dirty": false,
+  "git_commit": "9ab7821f11e4779264fe1d385f68c968e52a6476",
+  "dirty": true,
   "python": "3.13.9",
   "scikit_learn": "1.9.1",
   "numpy": "2.5.4"

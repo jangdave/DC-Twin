@@ -1,0 +1,26 @@
+{
+ "run": "/home/yungi/foam_runs/surrogate/holdout_A_normal",
+ "rack_plates": true,
+ "ceil_cold_open": null,
+ "fail": [],
+ "balance_ratio": 0.0008,
+ "end_minus_middle_C": 0.51,
+ "time": "2000",
+ "leak_kW": {
+  "top_adv": 0.0,
+  "top_diff": 0.0,
+  "side_adv": 0.0,
+  "side_diff": 0.0,
+  "front_diff": 0.49
+ },
+ "leak_total_kW": 0.49,
+ "leak_ratio": 0.0008,
+ "leak_top_racks": {
+  "Rack_12": 0.02,
+  "Rack_19": 0.02,
+  "Rack_29": 0.02,
+  "Rack_39": 0.02,
+  "Rack_42": 0.02
+ },
+ "ok": true
+}
