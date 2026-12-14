@@ -247,8 +247,8 @@ def test_supply_temperature_outside_verified_shift_caps_confidence(manifest):
     assert levels(25.0) == {"caution"} and levels(27.0) == {"caution"}
 
 
-def test_short_supply_in_ceiling_hac_caps_confidence(manifest):
-    """천장 회수 HAC에서 급기가 모자라면(새는 양 > 0) 홀 전체를 ok -> caution(V2 3장, u09). 새는 양이 없거나 천장 회수가 아니면 그대로."""
+def test_short_supply_does_not_cap_confidence(manifest):
+    """급기 부족 규칙(V2 3장)은 V4 재계산(기준 계산이 늘 틈 판)부터 뺐다: 새는 양이 있어도 보정 모델의 등급을 그대로 쓴다(V4 결과 문서 9.7절)."""
     def levels(leak, ceiling=True, cac=False):
         cfg = Config()
         base = FakeBase(manifest, cfg)
@@ -258,10 +258,9 @@ def test_short_supply_in_ceiling_hac_caps_confidence(manifest):
         l2.step(1.0, Controls({c: 1.0 for c in manifest.cracs}, {n: 7.0 for n in manifest.rack_names}))
         return {e["confidence"] for e in l2.estimates.values()}
 
-    assert levels(0.65) == {"caution"}
-    assert levels(0.0) == {"ok"} and levels(0.005) == {"ok"}  # 계산 오차 수준은 무시
-    assert levels(0.65, ceiling=False) == {"ok"}  # 예전 격벽 지붕 장면은 이 규칙과 무관
-    assert levels(0.65, cac=True) == {"ok"}  # CAC는 남는 배기가 방으로 퍼지는 것이 정상
+    assert levels(0.65) == {"ok"}  # u09와 같은 급기 부족
+    assert levels(0.0) == {"ok"}
+    assert levels(0.65, ceiling=False) == {"ok"} and levels(0.65, cac=True) == {"ok"}
 
 
 def test_shifted_supply_keeps_lower_levels_as_they_are(manifest):
