@@ -55,8 +55,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--report", type=Path, default=None)
     args = ap.parse_args()
-    for name, d0, d4, d5 in (("HAC (기본 장면)", rm.DATA, rm.RES / "surrogate_ceil_v4", rm.RES / "surrogate_ceil_v5"),
-                             ("CAC", rm.DATA_CAC, rm.RES / "surrogate_cac_final_v4", rm.RES / "surrogate_cac_final_v5")):
+    # V4 재계산 폴더(surrogate_v4hac, v4cac)는 추가 샘플까지 한 폴더에 있다. 판 없는 예전 결과는 surrogate_ceil(_v4, _v5), surrogate_cac_final(_v4, _v5)
+    for name, d0, d4, d5 in (("HAC (기본 장면)", rm.DATA, rm.DATA, rm.DATA),
+                             ("CAC", rm.DATA_CAC, rm.DATA_CAC, rm.DATA_CAC)):
         base = rm.load_dataset(d0, SPEC0)
         v4, v5 = rm.load_dataset(d4, SPEC4), rm.load_dataset(d5, SPEC5)
         info = {}

@@ -1,0 +1,13 @@
+cells:            887784
+smoothSolver:  Solving for Uz, Initial residual = 1.21862e-07, Final residual = 1.204021e-08, No Iterations 1
+smoothSolver:  Solving for T, Initial residual = 1.006769e-06, Final residual = 7.587732e-08, No Iterations 3
+GAMG:  Solving for p_rgh, Initial residual = 3.133177e-05, Final residual = 1.288287e-06, No Iterations 2
+smoothSolver:  Solving for epsilon, Initial residual = 1.115798e-06, Final residual = 4.225333e-08, No Iterations 1
+smoothSolver:  Solving for k, Initial residual = 2.544117e-06, Final residual = 2.152503e-07, No Iterations 1
+smoothSolver:  Solving for Ux, Initial residual = 1.594722e-06, Final residual = 1.54809e-07, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 3.186493e-08, Final residual = 2.683035e-09, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.211811e-07, Final residual = 1.197478e-08, No Iterations 1
+smoothSolver:  Solving for T, Initial residual = 9.998947e-07, Final residual = 7.534236e-08, No Iterations 3
+GAMG:  Solving for p_rgh, Initial residual = 3.122254e-05, Final residual = 1.281339e-06, No Iterations 2
+smoothSolver:  Solving for epsilon, Initial residual = 1.109307e-06, Final residual = 4.200914e-08, No Iterations 1
+smoothSolver:  Solving for k, Initial residual = 2.530527e-06, Final residual = 2.14118e-07, No Iterations 1
