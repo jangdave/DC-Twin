@@ -33,11 +33,10 @@ RACK_SPREAD_KW = 4.0
 # V2(HAC, CAC)에서 급기 24도 - 18도 차이가 OpenFOAM 5.99~6.02도, 우리 계산 6.00도로 이 가정을 확인한 범위가 +6도까지다.
 # 아래쪽(12도)은 계산하지 않았지만 같은 식이고 화면 범위(14도~)가 그 안이다. 25~27도는 확인하지 않았으므로 caution으로 둔다
 SUPPLY_VERIFIED_DELTA = 6.0
-# 천장 회수 HAC에서 급기가 랙이 빨아들이는 양보다 모자라면(새는 양이 이만큼(m3/s) 넘으면) 홀 전체의 신뢰 등급을 ok에서 caution으로 내린다.
-# OpenFOAM 기준 사례는 이때 냉기 통로 천장 판을 열어 뜨거운 공기가 크게 오가고(u09: 순 0.65인데 약 8 m3/s가 27~29도로 내려옴),
-# 우리 계산은 순 새는 양만 고르게 내보내 이 뜨거운 곳을 내지 못한다. 최종 장면 학습 사례 90개 중 이런 사례는 2개뿐이다
-# (experiments/results/V2_unseen_conditions.md 3장). 0보다 조금 크게 잡아 계산 오차로 생기는 아주 작은 값은 무시한다.
-LEAK_CAUTION_M3S = 0.01
+# 예전에는 천장 회수 HAC에서 급기가 모자라면 홀 전체를 ok -> caution으로 내렸다(LEAK_CAUTION_M3S, 2026-11-27, V2 결과 문서 3장).
+# 기준 계산이 급기 부족 때만 냉기 통로 천장 판을 통째로 열어 뜨거운 곳이 생겼기 때문이다. V4 재계산(2026-12-14)부터 기준 계산이
+# 늘 틈 판(2 %)이라 구조가 갑자기 바뀌지 않고, u09에서 규칙 없이도 보정 모델이 ok로 둔 랙 32기의 최대 오차가 0.42도라 규칙을 뺐다
+# (experiments/results/V4_rack_enclosure.md 9.7절).
 SURROGATE_DIR = REPO / "experiments" / "surrogate_model"
 
 
@@ -125,8 +124,6 @@ class L2Solver:
         self.base, self.m, self.cfg = base, manifest, cfg
         # 장면이 냉기 통로 격리(CAC)면 CAC 결과로 배운 보정 모델을 쓴다(L1이 장면에서 판단한 값, docs/34 6장)
         self.cac = bool(getattr(getattr(base, "lay", None), "cac", False))
-        # 천장 회수 HAC 장면(칸막이 천장 위가 공통 회수 공간, docs/35)인지. 급기 부족 등급 규칙(LEAK_CAUTION_M3S)에 쓴다
-        self.ceiling = bool(getattr(getattr(base, "lay", None), "ceiling", False)) and not self.cac
         self.predictor = predictor if predictor is not None else load_default_predictor(self.cac)
         self.estimates: dict[str, dict] = {}
         self._corr: dict[str, float] = {}   # 센서 키 -> 지연을 거친 보정량
@@ -177,7 +174,6 @@ class L2Solver:
         sample = self.sample_of(controls)
         r = self.predictor.predict(sample, ours, info)
         uneven = self.uneven_rows(sample)
-        short_supply = self.ceiling and sum(info["aisle_leak_m3s"]) > LEAK_CAUTION_M3S
         self.last_reason = r.reason
         self.estimates = {}
         if r.fallback:
@@ -200,8 +196,6 @@ class L2Solver:
                 level = "caution"  # 선형 이동 가정을 확인한 범위 밖의 급기 온도(SUPPLY_VERIFIED_DELTA)
             if level == "ok" and self.m.racks[n][0] in uneven:
                 level = "caution"  # 줄 안의 전력이 고르지 않다: 학습한 적 없는 조건(RACK_SPREAD_KW)
-            if level == "ok" and short_supply:
-                level = "caution"  # 급기 부족: 기준 계산은 천장으로 뜨거운 공기가 내려오는데 우리 계산은 내지 못한다(LEAK_CAUTION_M3S)
             self.estimates[key] = {"lower": round(val - (float(r.corrected[t]) - float(r.lower90[t])), 3),
                                    "upper": round(val + (float(r.upper90[t]) - float(r.corrected[t])), 3), "confidence": level}
         return out
