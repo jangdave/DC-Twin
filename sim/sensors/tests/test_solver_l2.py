@@ -306,3 +306,16 @@ def test_old_model_with_different_feature_count_is_refused(tmp_path, monkeypatch
     (tmp_path / "model.meta.json").write_text(json.dumps(meta), encoding="utf-8")
     with pytest.raises(l2.StaleModelError):
         l2.load_default_predictor()
+
+
+def test_generator_warms_solver_with_real_power(manifest):
+    """생성기는 첫 값을 내기 전에 랙별 기본 전력으로 예열을 부르고, L2는 L1에 그대로 넘긴다."""
+    calls = []
+
+    class Base:
+        def warm_up(self, power):
+            calls.append(power)
+
+    g = Generator(manifest, get("normal"), L2Solver(manifest, Config(), base=Base(), predictor=FakePredictor()), Config())
+    assert calls == [g.base_power]
+    assert max(calls[0].values()) < Config().power_ref

@@ -130,6 +130,10 @@ class L2Solver:
         self.fallback_steps = 0
         self.last_reason = ""
 
+    def warm_up(self, power: dict[str, float]) -> None:
+        if hasattr(self.base, "warm_up"):
+            self.base.warm_up(power)
+
     def set_supply(self, value: float) -> None:
         if hasattr(self.base, "set_supply"):
             self.base.set_supply(value)

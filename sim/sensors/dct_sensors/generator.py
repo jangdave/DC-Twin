@@ -70,6 +70,8 @@ class Generator:
         self._fired: set[int] = set()
         self.energy_kwh = 0.0
         self.t_now = 0.0
+        if hasattr(solver, "warm_up"):
+            solver.warm_up(self.base_power)  # 기록 첫머리에 예열 전력에서 실제 전력으로 바뀌는 가짜 변화가 없게
 
     # ---- 시나리오 이벤트 ----
     def _targets(self, target: str) -> list[str]:
