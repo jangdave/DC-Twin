@@ -616,3 +616,5 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 
 /* 격벽 방식(HAC/CAC) 보기 안내(docs/34) */
 .tool-note { font-size: 11px; color: var(--warning); align-self: center; white-space: nowrap; }
+/* 글자 크기는 그대로 두고 누를 면적만 24px 이상으로 넓힌다 */
+#sc-max { padding: 4px 6px; margin: -4px -6px; }
