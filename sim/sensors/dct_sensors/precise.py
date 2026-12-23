@@ -32,7 +32,7 @@ THERMAL = REPO / "sim" / "thermal"  # 열 계산 패키지 dct_thermal(docs/30 M
 OFT = REPO / "sim" / "openfoam"  # OpenFOAM 도구(사례 만들기, 실행, 흐름 꺼내기. 2026-11-15 experiments/에서 옮김)
 SCENE = REPO / "usd" / "scenes" / "hall01.usda"
 NU, PR, PRT = 1.5e-5, 0.71, 0.85  # OpenFOAM 사례와 같은 값(공기 점성, 프란틀 수, 난류 프란틀 수)
-EXPECTED_ITERS = 2000  # OpenFOAM 반복 수 추정(10 cm, 실제 1,077~1,849회: openfoam_baseline/README.md)
+MAX_ITERS = 2000  # OpenFOAM 반복 한도. V4 기준 답 206개와 같은 값(V4_rack_enclosure.md 9장). 남은 시간도 이 값으로 추정한다
 # OpenFOAM 사례 설정: 보정 모델의 기준 답(V4 재계산 103개)과 같게 랙 판, 냉기 통로 천장 틈 판(천장 회수 HAC만), 랙 앞쪽 0.3 m 열 없음
 # (experiments/results/V4_rack_enclosure.md 9장). 이 값이 바뀌면 저장해 둔 흐름을 다시 쓰지 않도록 CASE_VERSION을 올린다
 CASE_SPEC = {"rack_plates": True, "ceil_porous": True, "rack_heat_gap_m": 0.3}
@@ -144,7 +144,7 @@ class OpenFOAMRunner:
                                     "rack_power_kw": rack_kw, "remove": [], **CASE_SPEC}, ensure_ascii=False), encoding="utf-8")
         t0 = time.time()
         progress(0.0, "사례 만들기")
-        r = subprocess.run([self.uv, "run", "--python", "3.13", "python", str(OFT / "gen_case.py"), "--spec", str(spec), "--out", str(case), *(["--scene", str(Path(scene).resolve())] if scene else [])],
+        r = subprocess.run([self.uv, "run", "--python", "3.13", "python", str(OFT / "gen_case.py"), "--spec", str(spec), "--iters", str(MAX_ITERS), "--out", str(case), *(["--scene", str(Path(scene).resolve())] if scene else [])],
                            cwd=THERMAL, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if r.returncode != 0:
             raise RuntimeError(f"OpenFOAM 사례 만들기 실패: {r.stderr[-400:]}")
@@ -163,7 +163,7 @@ class OpenFOAMRunner:
                 found = re.findall(r"^Time = (\d+)", tail, re.M)
                 if found:
                     it = int(found[-1])
-                    progress(min(0.05 + 0.9 * it / EXPECTED_ITERS, 0.95), f"반복 {it}")
+                    progress(min(0.05 + 0.9 * it / MAX_ITERS, 0.95), f"반복 {it}")
                 time.sleep(5)
             log = self._wsl(f"tail -c 20000 ~/foam_runs/{name}/log.solver").stdout
             converged = "SIMPLE solution converged" in log

@@ -58,7 +58,7 @@ PR 전에 바꾼 곳에 해당하는 시험을 돌린다. 명령, 시간, 순서
 - 띄운 서버, 브라우저, Kit(`kit.exe`) 프로세스는 끝낸다. OpenFOAM은 한 번에 하나만, 여러 사례는 `keepalive.py`로.
 
 ## 작업 방식
-- **지금 하는 일**: 시뮬레이션 정확도 검증(`docs/32`). V1~V3는 끝났다(V3: 기준 답 격자 불확실성 약 0.2도, 5 cm 대비). V4(모델 개선): OpenFOAM 기준 계산을 랙 판 + 천장 틈 판 + 랙 앞쪽 0.3 m 열 없음으로 바꿔 HAC·CAC 각 103개를 반복 2,000회로 다시 계산했고(2026-12-14 끝, `results/surrogate_v4hac`, `surrogate_v4cac`), 보정 모델과 미리 계산한 녹화를 새 결과로 바꿨다(`experiments/results/V4_rack_enclosure.md` 9장). 긴 배치 전에는 최종 설정으로 사전 점검(`surrogate/preflight.sh`)을 먼저 한다. 남은 후보와 판단 근거는 `experiments/results/V2_unseen_conditions.md` 3절과 `docs/32`.
+- **지금 하는 일**: 웹 화면(`web/viewer`) 마무리. 시뮬레이션 정확도 검증(`docs/32`, V1~V4)은 2026-12-23에 끝냈다. **정확도를 더 올리는 작업은 하지 않고, 치명적인 문제(열 수지가 깨짐, 계산이 멈춤, 등급이나 알람이 틀리게 나옴)가 있을 때만 해당 사례를 다시 계산한다**(사용자 결정). 결과는 `experiments/results/V4_rack_enclosure.md`. 긴 OpenFOAM 배치를 다시 하게 되면 사전 점검(`surrogate/preflight.sh`)을 먼저 한다.
 - **우선순위**: 시뮬레이션과 센서 데이터의 연동·표현이 가장 중요하다(`docs/14`). 순서는 ① 내부 구조 → ② 시뮬레이션 → ③ 화면. **2026-11-16부터 Unreal은 후순위**(웹 먼저). Unreal 작업은 사용자가 다시 말할 때 시작한다.
 - 설계 결정은 `docs/decisions/ADR-XXX-*.md`에 한 장씩(결정, 근거, 대안, 한계). 외부 도구 지원 상태는 **공식 문서로 확인한 날짜와 버전**을 적는다.
 
