@@ -1,6 +1,6 @@
 # 32. Omniverse Kit으로 데이터센터 시뮬레이션 정확도 검증
 
-- 상태: 채택 (2026-11-10). 1단계부터 진행한다.
+- 상태: 채택 (2026-11-10), **완료 (2026-12-23)**. V1~V4를 끝냈고 사용자 결정으로 정확도를 더 올리는 작업은 하지 않는다. 치명적인 문제가 있을 때만 해당 사례를 다시 계산한다. 남은 차이는 6장 한계와 V4 결과 문서에 적는다.
 - 목적: 우리 열 계산(Warp, `hall60_sim`)과 보정 모델(L2)이 **얼마나 맞는지** Kit 안에서 반복해서 확인할 수 있게 한다. 검증은 장면 USD 하나에서 시작하고, 결과도 USD에 다시 적어 Kit 화면(와 나중에 Unreal)에서 볼 수 있게 한다.
 - 관련: [31 세 메뉴 역할](31_monitoring_simulation_quickcalc.md)(시뮬레이션은 정확하게), `experiments/results/E5_surrogate_residual_model.md`(보정 모델 검증), `experiments/openfoam_baseline/README.md`(기준 답), `experiments/results/E0_omniverse_capability_probe.md` 2.24(Kit 안 계산), 2.26(Kit 서버 확인)
 - 표기: 시각화 목적이다. "정확도"는 **OpenFOAM 대비**이며 실측 대비가 아니다. 공학적 정확성을 주장하지 않는다.
