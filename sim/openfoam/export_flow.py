@@ -5,6 +5,7 @@
 
 사용: python3 export_flow.py <실행 폴더> <출력 .npz>
 결과: U (nx, ny, nz, 3) float32 m/s, T (nx, ny, nz) float32 도, nut (nx, ny, nz) float32 m2/s(난류 점성), solid (nx, ny, nz) bool(OpenFOAM에서 뺀 칸), dx, time
+      heat_id (nx, ny, nz) int16(랙 열이 들어가는 칸의 랙 번호, 아니면 -1. 사례 정의에 있을 때만, V4)
 """
 import sys
 from pathlib import Path
@@ -52,5 +53,6 @@ for c in range(3):
 out.parent.mkdir(parents=True, exist_ok=True)
 nf = np.zeros(kf.size, dtype=np.float32)
 nf[kf] = read_field(tdir / "nut")
-np.savez_compressed(out, U=Ug, T=Tf.reshape(shape, order="F"), nut=nf.reshape(shape, order="F"), solid=solid, dx=dx, time=float(tdir.name))
+extra = {"heat_id": vox["heat_id"].reshape(shape, order="F")} if "heat_id" in vox.files else {}
+np.savez_compressed(out, U=Ug, T=Tf.reshape(shape, order="F"), nut=nf.reshape(shape, order="F"), solid=solid, dx=dx, time=float(tdir.name), **extra)
 print(f"{run.name}: 시각 {tdir.name}, 칸 {int(keep.sum())}, 최대 속도 {float(np.abs(U).max()):.2f} m/s -> {out}")

@@ -539,15 +539,21 @@ def project_faces(lay: Layout, s: np.ndarray, faces: dict) -> tuple[dict, dict]:
     return out, {"proj_residual": info["residual"], "proj_solve_s": info["solve_s"], "div_mismatch_before_1s": round(before, 3)}
 
 
-def porous_rack_layout(lay: Layout) -> Layout:
+def porous_rack_layout(lay: Layout, case_solid: np.ndarray | None = None, heat_id: np.ndarray | None = None) -> Layout:
     """랙을 공기가 지나가는 칸으로 바꾼 레이아웃 복사본(V4-2, OpenFOAM 사례와 같은 가정). 랙 앞뒤 원천은 없애고,
-    랙 발열은 랙 칸 전체의 부피 발열로 넣는다(fv의 rack_heat). 받은 흐름(set_flow_field)과 함께만 쓴다."""
+    랙 발열은 랙 칸의 부피 발열로 넣는다(fv의 rack_heat). 받은 흐름(set_flow_field)과 함께만 쓴다.
+
+    case_solid: OpenFOAM 사례의 고체 칸을 그대로 쓴다(V4: 랙 판은 막히고, 천장 틈 판은 공기가 지나간다).
+    주지 않으면 우리 장면의 고체에서 랙만 연다. heat_id: 열을 넣을 칸의 랙 번호(아니면 -1). 주지 않으면 랙 칸 전체.
+    V4 사례는 랙 앞쪽 0.3 m에 열을 넣지 않으므로(V4_rack_enclosure.md 9장) 사례의 값을 그대로 받는다."""
     import copy
 
     new = copy.copy(lay)
     rack = lay.rack_id >= 0
-    new.solid = lay.solid & ~rack
+    new.solid = lay.solid & ~rack if case_solid is None else np.asarray(case_solid, dtype=bool).copy()
     new.fluid = ~new.solid
+    hid = lay.rack_id if heat_id is None else np.asarray(heat_id)
+    new.heat_id = np.where(new.fluid, hid, -1).astype(np.int32)  # 고체 칸에는 열을 넣지 않는다(부피도 공기 칸만 센다)
     new.intake_id = np.full(lay.shape, -1, dtype=np.int32)
     new.exhaust_id = np.full(lay.shape, -1, dtype=np.int32)
     new.porous_racks = True
@@ -823,6 +829,8 @@ class Sim:
         d = device
         self.solid = wp.array(lay.solid.astype(np.int32), dtype=int, device=d)
         self.rack_id = wp.array(lay.rack_id, dtype=int, device=d)
+        # fv 다공질 랙의 열을 넣는 칸(porous_rack_layout의 heat_id). 막힌 랙 레이아웃에는 없어 rack_id를 쓴다(그때 랙 칸은 공기 칸이 아님)
+        self.heat_id = wp.array(getattr(lay, "heat_id", lay.rack_id), dtype=int, device=d)
         self.vent = wp.array(lay.vent.astype(np.int32), dtype=int, device=d)
         self.T = wp.array(np.full(lay.shape, self.t_init, dtype=np.float32), dtype=float, device=d)
         self.T2 = wp.zeros(lay.shape, dtype=float, device=d)
@@ -870,9 +878,10 @@ class Sim:
         self.heat_rate = wp.array(rate.astype(np.float32), dtype=float, device=self.device)
 
     def _porous_heat(self) -> np.ndarray:
-        """다공질 랙의 부피 발열(K/s) = P / (rho cp V_랙)."""
+        """다공질 랙의 부피 발열(K/s) = P / (rho cp V_열 칸). 열 칸은 heat_id(porous_rack_layout), 없으면 랙 칸 전체."""
         nr = len(self._rack_kw)
-        vol = np.bincount(self.lay.rack_id[self.lay.rack_id >= 0], minlength=nr).astype(np.float64) * DX ** 3
+        hid = getattr(self.lay, "heat_id", self.lay.rack_id)
+        vol = np.bincount(hid[hid >= 0], minlength=nr).astype(np.float64) * DX ** 3
         return (self._rack_kw / (RHO_CP * np.maximum(vol, 1e-9))).astype(np.float32)
 
     def set_fans(self, fan: np.ndarray):
@@ -926,7 +935,7 @@ class Sim:
                 wp.launch(group_sum_kernel, dim=self.lay.shape, inputs=[self.T, self.leak_sink_id, self.leak_sums], device=self.device)
                 wp.launch(fv_step_kernel, dim=self.lay.shape, inputs=[self.T, self.T2, self.fx, self.fy, self.fz, self.fluid, self.src, self.vent,
                                                                       self.exhaust_id, self.leak_src_id, self.rack_sum, self.rack_cnt, self.rack_rise,
-                                                                      self.leak_sums, self.leak_counts, self.kd, self.rack_id, self.rack_heat, h, DX, self.t_supply], device=self.device)
+                                                                      self.leak_sums, self.leak_counts, self.kd, self.heat_id, self.rack_heat, h, DX, self.t_supply], device=self.device)
                 self.T, self.T2 = self.T2, self.T
             return
         self.leak_sums.zero_()

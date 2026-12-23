@@ -10,7 +10,7 @@
 | `extract.py` | 결과에서 랙 입구 온도, 앞면 평균, 요약(열 수지, 풍속)을 뽑는다 | WSL `python3`(numpy) | 학습 배치(`surrogate/run_batch.py`), 실험 |
 | `solve_guard.py` | 해 풀이를 띄우고 첫 반복에서 원천항(fvOptions)마다 잡은 칸 수를 로그로 확인한다. 하나라도 0칸이거나 원천항 수가 모자라면 바로 끝내고 종료 코드 5(영역이 겹치면 OpenFOAM은 한 칸을 한 영역에만 넣어 겹친 영역이 조용히 빈다, 2026-12-09) | WSL `python3` | `surrogate/preflight.sh`, `run_batch.py` |
 | `check_case.py` | 끝난 사례(흐름장을 남긴 실행 폴더)가 기준 답으로 쓸 만한지 점검: 열 수지(2 % 안), 랙 밖으로 새는 열(바람 + 난류 확산, 랙 전력의 1 % 안). 실패하면 종료 코드 4. 예전 다공질 랙은 HAC 6.7 %, CAC 4.6 %로 걸린다(V4) | WSL `python3`(numpy) | 사전 점검(`surrogate/preflight.sh`), 학습 배치(`run_batch.py`, 사례마다) |
-| `export_flow.py` | 결과의 속도, 온도, 난류 점성을 우리 격자 배열(`.npz`)로 옮긴다 | WSL `python3`(numpy) | `precise.py`, 웹 흐름장 만들기 |
+| `export_flow.py` | 결과의 속도, 온도, 난류 점성과 사례의 고체 칸·랙 열 칸(`heat_id`, 2026-12-14부터)을 우리 격자 배열(`.npz`)로 옮긴다. 우리 온도 계산이 OpenFOAM과 같은 칸에 열을 넣는다 | WSL `python3`(numpy) | `precise.py`, 웹 흐름장 만들기 |
 
 ## 쓰는 법
 

@@ -69,3 +69,29 @@ def test_porous_racks_heat_and_uniform(hall_lay):
     sim.step()
     e1 = float(sim.T.numpy()[play.fluid].astype(np.float64).sum())
     assert (e1 - e0) * hs.RHO_CP * hs.DX ** 3 / sim.dt == pytest.approx(600.0, rel=0.01)
+
+
+def test_porous_racks_heat_cells_and_plates(hall_lay):
+    """V4 사례처럼 랙 맨 위 층을 판(고체)으로 막고 랙마다 한쪽 끝 3칸(0.3 m)에 열을 넣지 않아도 랙 1기의 열은 같다
+    (첫 단계 열 증가 600 kW). 열 없는 칸은 첫 단계에 데워지지 않는다."""
+    hall, lay = hall_lay
+    rack = lay.rack_id >= 0
+    plates = rack & ~np.roll(rack, -1, axis=2)  # 랙 맨 위 한 층
+    heat = np.where(rack, lay.rack_id, -1)
+    gap = np.zeros(lay.shape, dtype=bool)
+    for i in range(len(hall["racks"])):
+        m = lay.rack_id == i
+        m[np.argwhere(m)[:, 0].min() + 3:] = False  # x가 작은 쪽 3칸(앞면 방향과 상관없이 열 총량을 본다)
+        gap |= m
+    heat[gap] = -1
+    play = hs.porous_rack_layout(lay, case_solid=(lay.solid & ~rack) | plates, heat_id=heat)
+    assert not (play.fluid & plates).any() and (play.heat_id[gap] == -1).all()
+    sim = hs.Sim(hall, play, 10.0, 10.0, device="cpu", advection="fv")
+    sim.set_flow_field(np.ones(lay.n_cracs, dtype=np.float32), np.zeros(lay.shape + (3,)))
+    sim.T.fill_(sim.t_supply)
+    e0 = float(sim.T.numpy()[play.fluid].astype(np.float64).sum())
+    sim.step()
+    T = sim.T.numpy()
+    e1 = float(T[play.fluid].astype(np.float64).sum())
+    assert (e1 - e0) * hs.RHO_CP * hs.DX ** 3 / sim.dt == pytest.approx(600.0, rel=0.01)
+    assert np.abs(T[gap & play.fluid & ~plates] - sim.t_supply).max() < 1e-3

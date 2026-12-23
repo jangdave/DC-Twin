@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import json
+import sys
 import time
+from pathlib import Path
 
 import pytest
 
@@ -25,6 +27,30 @@ def test_flow_key_and_names():
     assert a == precise.flow_key({"crac_02": 0.0, "crac_01": 1.0}, {"Rack_01": 7.5})
     assert a != precise.flow_key({"crac_01": 1.0, "crac_02": 0.0}, {"Rack_01": 7.6})
     assert precise.eq_name("crac_02") == "CRAC_02" and precise.eq_name("rack_15") == "Rack_15"
+
+
+def test_case_version_changes_flow_key(monkeypatch):
+    """OpenFOAM 사례 설정(V4: 랙 판, 천장 틈 판, 앞쪽 열 없음)이 바뀌면 저장해 둔 예전 흐름을 다시 쓰지 않는다."""
+    assert precise.CASE_SPEC == {"rack_plates": True, "ceil_porous": True, "rack_heat_gap_m": 0.3}
+    a = precise.flow_key({"crac_01": 1.0}, {"Rack_01": 7.5})
+    monkeypatch.setattr(precise, "CASE_VERSION", "old")
+    assert a != precise.flow_key({"crac_01": 1.0}, {"Rack_01": 7.5})
+
+
+def test_warm_power_uses_flow_power():
+    """예열은 흐름을 푼 랙 전력으로 한다(기준 전력으로 예열하면 기록 첫머리에 가짜 변화가 생긴다)."""
+    flows = {(1.0,): {"meta": {"rack_kw": {"Rack_01": 7.28}}}}
+    assert precise.warm_power(flows, ["rack_01", "rack_02"], 10.0) == [7.28, 10.0]
+    assert precise.warm_power({}, ["rack_01"], 10.0) == [10.0]
+
+
+def test_hall60_import_adds_thermal_path(monkeypatch):
+    """웹 흐름은 CFDSolver보다 먼저 만들어지므로 새 프로세스에서도 dct_thermal을 찾아야 한다."""
+    pytest.importorskip("warp")
+    monkeypatch.setattr(sys, "path", [p for p in sys.path if Path(p or ".").resolve() != precise.THERMAL])
+    for m in [m for m in sys.modules if m.split(".")[0] == "dct_thermal"]:
+        monkeypatch.delitem(sys.modules, m)
+    assert precise._hall60().__name__ == "dct_thermal.hall60_sim"
 
 
 def test_mean_rack_power_scales(manifest):
