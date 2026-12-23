@@ -33,6 +33,10 @@ OFT = REPO / "sim" / "openfoam"  # OpenFOAM 도구(사례 만들기, 실행, 흐
 SCENE = REPO / "usd" / "scenes" / "hall01.usda"
 NU, PR, PRT = 1.5e-5, 0.71, 0.85  # OpenFOAM 사례와 같은 값(공기 점성, 프란틀 수, 난류 프란틀 수)
 EXPECTED_ITERS = 2000  # OpenFOAM 반복 수 추정(10 cm, 실제 1,077~1,849회: openfoam_baseline/README.md)
+# OpenFOAM 사례 설정: 보정 모델의 기준 답(V4 재계산 103개)과 같게 랙 판, 냉기 통로 천장 틈 판(천장 회수 HAC만), 랙 앞쪽 0.3 m 열 없음
+# (experiments/results/V4_rack_enclosure.md 9장). 이 값이 바뀌면 저장해 둔 흐름을 다시 쓰지 않도록 CASE_VERSION을 올린다
+CASE_SPEC = {"rack_plates": True, "ceil_porous": True, "rack_heat_gap_m": 0.3}
+CASE_VERSION = "v4"
 
 
 def wsl_path(p: Path) -> str:
@@ -60,7 +64,7 @@ def fan_states(cond: dict) -> list[tuple[int, dict]]:
 
 
 def flow_key(fan: dict, rack_kw: dict, scene: str | None = None) -> str:
-    d = {"fan": {k: round(v, 3) for k, v in sorted(fan.items())}, "kw": {k: round(v, 2) for k, v in sorted(rack_kw.items())}}
+    d = {"fan": {k: round(v, 3) for k, v in sorted(fan.items())}, "kw": {k: round(v, 2) for k, v in sorted(rack_kw.items())}, "case": CASE_VERSION}
     if scene:
         d["scene"] = scene  # 기본 장면이 아니면 키에 넣는다(기본 장면의 키는 예전과 같게)
     blob = json.dumps(d, sort_keys=True)
@@ -137,7 +141,7 @@ class OpenFOAMRunner:
         case = cases / name
         spec = self.cache / f"{key}.spec.json"
         spec.write_text(json.dumps({"id": name, "fan": {eq_name(k): v for k, v in fan.items()}, "row_power_kw": [10.0] * 6,
-                                    "rack_power_kw": rack_kw, "remove": []}, ensure_ascii=False), encoding="utf-8")
+                                    "rack_power_kw": rack_kw, "remove": [], **CASE_SPEC}, ensure_ascii=False), encoding="utf-8")
         t0 = time.time()
         progress(0.0, "사례 만들기")
         r = subprocess.run([self.uv, "run", "--python", "3.13", "python", str(OFT / "gen_case.py"), "--spec", str(spec), "--out", str(case), *(["--scene", str(Path(scene).resolve())] if scene else [])],
@@ -178,15 +182,28 @@ class OpenFOAMRunner:
             spec.unlink(missing_ok=True)
 
 
+def _hall60():
+    """열 계산 모듈(sim/thermal의 dct_thermal). 새로 띄운 프로세스에서는 아직 경로에 없으므로 여기서 더한다."""
+    if str(THERMAL) not in sys.path:
+        sys.path.insert(0, str(THERMAL))
+    from dct_thermal import hall60_sim as hs
+    return hs
+
+
+def warm_power(flows: dict, rack_names: list[str], ref_kw: float) -> list[float]:
+    """예열에 쓸 랙 전력(kW): 첫 흐름을 푼 랙별 평균 전력. 기준 전력(10 kW)으로 예열하면 기록 첫머리에
+    실제 전력으로 식는 가짜 변화가 생긴다(2026-12-23, 배기가 1분 동안 약 3도 내려감). 흐름 정보에 전력이 없으면 기준 전력."""
+    kw = next(iter(flows.values())).get("meta", {}).get("rack_kw", {}) if flows else {}
+    return [float(kw.get(eq_name(r), ref_kw)) for r in rack_names]
+
+
 class CFDSolver:
     """센서 생성기(Generator)용 모델: OpenFOAM 흐름(팬 상태마다)으로 우리 온도 계산(fv, 다공질 랙)을 돌린다.
 
     팬 상태가 바뀌면 그 상태의 흐름으로 한 번에 바꾼다(흐름이 바뀌는 과정은 없다). 응답 속도는 L1과 같은 조절값 slow를 쓴다."""
 
     def __init__(self, manifest: Manifest, cfg: Config, flows: dict, slow: float = 10.0, warmup_s: float = 120.0, scene: Path | None = None):
-        if str(THERMAL) not in sys.path:
-            sys.path.insert(0, str(THERMAL))
-        from dct_thermal import hall60_sim as hs
+        hs = _hall60()
         import warp as wp
 
         wp.config.quiet = True
@@ -194,7 +211,14 @@ class CFDSolver:
         self.hs, self.cfg, self.m, self.flows = hs, cfg, manifest, flows
         hs.DX = 0.10
         hall = hs.read_hall(scene or SCENE)
-        self.lay = hs.porous_rack_layout(hs.Layout(hall))
+        # 흐름 파일에 사례의 고체 칸(랙 판 포함)과 랙 열 칸(앞쪽 0.3 m 제외)이 있으면 OpenFOAM과 같은 곳에 열을 넣는다(V4).
+        # 팬 상태가 달라도 형상은 같으므로 첫 흐름 파일에서 읽는다. 예전 흐름 파일이면 랙 칸 전체에 넣는다
+        geo = {}
+        if flows:
+            with np.load(next(iter(flows.values()))["npz"]) as z0:
+                if "heat_id" in z0.files:
+                    geo = {"case_solid": z0["solid"], "heat_id": z0["heat_id"]}
+        self.lay = hs.porous_rack_layout(hs.Layout(hall), **geo)
         self.sim = hs.Sim(hall, self.lay, cfg.power_ref, slow, t_supply=cfg.t_supply, advection="fv")
         self.rack_names = [r["name"].lower() for r in hall["racks"]]
         self.crac_names = [c["name"].lower() for c in hall["cracs"]]
@@ -209,6 +233,7 @@ class CFDSolver:
         self._power = None
         self.flow_switches = 0
         self._use({c: 1.0 for c in self.crac_names} if not flows else next(iter(flows.values()))["fan"])
+        self.sim.set_power(np.array(warm_power(flows, self.rack_names, cfg.power_ref), dtype=np.float32))
         self.warmup_s = self._warm(warmup_s)
 
     def _warm(self, min_s: float, max_s: float = 4000.0, window_s: float = 600.0, tol: float = 0.02) -> float:
@@ -283,9 +308,8 @@ WEB_FLOW = "web_flow.json"  # 작업 폴더 안의 웹 공기 흐름(web_flow.py
 
 def write_web_flow(path: Path, flows: list[dict], scene: Path | None) -> None:
     """작업의 OpenFOAM 흐름(팬 상태마다 하나)을 웹 공기 흐름 형식으로 저장한다(docs/31 7장)."""
-    from dct_thermal import hall60_sim as hs
-
     from . import web_flow
+    hs = _hall60()
     hs.DX = 0.10
     hall = hs.read_hall(scene or SCENE)
     lay = hs.Layout(hall)

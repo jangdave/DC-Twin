@@ -575,7 +575,14 @@ timePrecision 6;
 runTimeModifiable false;
 """, encoding="utf-8")
     (out / "system/decomposeParDict").write_text(head("dictionary", "decomposeParDict", "system") + "\nnumberOfSubdomains 16;\nmethod hierarchical;\nhierarchicalCoeffs { n (2 4 2); order xyz; }\n", encoding="utf-8")
-    np.savez_compressed(out / "case_voxels.npz", shape=np.array(lay.shape), dx=dx, solid=np.packbits(solid_only.ravel(order="F")))
+    # 랙 열이 들어가는 칸(랙 번호, 아니면 -1). 받은 흐름으로 온도를 다시 푸는 우리 계산(precise.py)이 같은 칸에 열을 넣는다(V4)
+    heat_id = np.full(lay.shape, -1, dtype=np.int16)
+    for i, (r, rg) in enumerate(zip(hall["racks"], hall_g["racks"])):
+        hxs, hxe, hys, hye, hzs, hze = rack_heat_box(rg, r["front"], dx, lay.shape, heat_gap)
+        heat_id[hxs:hxe, hys:hye, hzs:hze] = i
+    heat_id[solid_only] = -1
+    np.savez_compressed(out / "case_voxels.npz", shape=np.array(lay.shape), dx=dx, solid=np.packbits(solid_only.ravel(order="F")),
+                        heat_id=heat_id.ravel(order="F"))
     meta = {
         "scenario": a.scenario or fail, "fail": fail, "scene": str(scene), "racks": len(hall["racks"]), "vent_supply_m3s_per_cold_aisle": [round(x, 3) for x in vent_q], "dx": dx, "cells_total": int(np.prod(lay.shape)), "cells_fluid": int(lay.fluid.sum()),
         "crac_return_m3s": {n: round(float(x), 3) for n, x in zip(names, q)}, "supply_m3s": round(supply, 3),
